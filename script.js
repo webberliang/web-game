@@ -1,275 +1,557 @@
-const nodes = {
-  opening: {
-    chapter: "序章 · 一點雨聲",
-    text: "雨聲把樓下的夜間車聲磨得很薄。你把早已冷掉的茶推到一旁，報紙上那行小字卻像釘子一樣扎進眼裡：林見安，失聯第七天。照片裡的男子站在他最常等車的公車站牌下，右手袖口被風吹起了一角。",
-    location: "【凌晨 01:17　舊城區，楊槐路 28 號】",
-    scene: "desk",
-    next: "newspaper"
+const items = {
+  piano: {
+    title: "婚禮後的琴譜",
+    pages: [
+      "琴鍵上還留著一點潮氣。紅紙喜字貼在銀行大廳的柱子上，花束已經開始垂下來。",
+      "今天替同事彈完了整場婚禮。掌聲散去以後，我才想起自己一整天都在等一封信。"
+    ]
+  },
+  letter19: {
+    title: "第十九封家書",
+    pages: [
+      "信紙上寫的是家裡的近況：父親的咳嗽、妹妹寄來的布料，還有晚飯後窗邊那盆花又開了一朵。",
+      "寫到最後，筆尖停了好一會兒。想問阿貴什麼時候回來，最後只寫下：「天冷了，記得多添一件衣服。」"
+    ]
+  },
+  oldLetter: {
+    title: "上一封信",
+    pages: [
+      "紙上的日期比今天早了好幾天。信裡說潮州的工作還算順利，等事情告一段落就會再寫信回來。",
+      "信封邊角有一道摺痕。你把它壓平，放在新信旁邊，像是這樣就能讓兩封信接上。"
+    ]
+  },
+  bible: {
+    title: "父親帶去的聖經",
+    pages: [
+      "父親把聖經用舊布包好，帶去鳳山打聽消息。書頁間夾著一張寫了地址的紙，字跡被雨水暈開。",
+      "多年以後，這本書回到家裡。翻到詩篇時，裡面夾著你們的結婚照。紙比照片還薄，邊緣磨得發白。"
+    ]
+  },
+  returned: {
+    title: "退回的信",
+    pages: [
+      "信封完整地回來了。郵戳沒有新的日期，封口也沒有拆過，只有收件欄旁多了一個冷硬的印記。",
+      "吳先生把信交到你手上，沒有多說什麼。父親聽完託話，決定立刻去新營通知阿貴的養父母。"
+    ]
+  },
+  satchel: {
+    title: "小皮包",
+    pages: [
+      "皮包裡有幾張收據、一支短鉛筆和一張折得很小的便箋。沒有任何東西能說明他現在被帶去了哪裡。",
+      "你把皮包抱在膝上坐了很久。外頭有人經過，每一次腳步聲都讓你以為是他回來了。"
+    ]
+  },
+  firstLetter: {
+    title: "九月的第一封回信",
+    pages: [
+      "信終於從臺北寄來。字跡還是阿貴的。他說自己暫時平安，也記掛著家裡，叫大家不要太擔心。",
+      "你讀了兩遍，才發現自己一直憋著氣。父親把眼鏡摘下來，低頭擦了很久。"
+    ]
+  },
+  clothes: {
+    title: "摺好的衣物",
+    pages: [
+      "妹妹把厚衣一件件摺齊，袖口朝同一個方向。你摸了摸布料，想著臺北的牢房是不是比臺南冷得多。",
+      "衣物寄出後，只能等下一次收信。每個星期二，家裡的人都會不自覺地望向門口。"
+    ]
+  },
+  cradle: {
+    title: "光兒的搖籃",
+    pages: [
+      "光兒睡著時，手指總是握得緊緊的。你把搖籃推近窗邊，讓白天的光落在他的臉上。",
+      "他的父親還沒見過他。你把這句話寫進日記，又把它塗掉，改成：「今天他睡得很好。」"
+    ]
+  },
+  photo: {
+    title: "寄往臺北的相片",
+    pages: [
+      "相片裡的光兒還很小，襁褓邊緣露出一隻手。拍照時他哭了，照片裡卻像是正要開口說話。",
+      "阿貴回信說，那天夜裡他看了很久，想像孩子長大後的模樣。他盼望光兒有一天能讀醫學。"
+    ]
   },
   newspaper: {
-    chapter: "序章 · 蝴蝶夾",
-    text: "你認得這張臉。林見安住在三樓，清晨常會送來一盒桂花糕；上週還替你收過宅配包裹。他平常很少上報。報紙最下方印著一串舊電話，話筒此刻黑黢黢地放在桌角，彷彿已經等你很久。",
-    location: "【凌晨 01:21　住處書房】",
+    title: "那一天的報紙",
+    pages: [
+      "友人帶來的報紙被雨打濕，摺線間沾著深色的油墨。你讀到熟悉的名字，後面只剩下兩個字：槍決。",
+      "報紙記載，行刑在前一天清晨於臺北馬場町。懷裡的光兒哭了起來，你才發現自己一直沒有呼吸。"
+    ]
+  },
+  weddingPhoto: {
+    title: "夾在聖經裡的結婚照",
+    pages: [
+      "照片上的兩個人站得有些拘謹。婚後不到半年，你們就分隔兩地，靠著一封一封的信認識彼此。",
+      "照片背後沒有寫字。父親說，這張相片一直夾在聖經裡，跟著阿貴走過最後一段路。"
+    ]
+  },
+  lastLetter: {
+    title: "沒有寄出的信",
+    pages: [
+      "這封信沒有寄出的郵戳。信裡，他把掛念留給你和光兒，盼你們照顧好彼此，繼續把日子過下去。",
+      "你讀完後，把信貼在胸口。紙張已經泛黃，摺痕仍清楚，像是他離開前又小心地摺過一次。"
+    ]
+  },
+  diary: {
+    title: "整理成冊的日記",
+    pages: [
+      "你把家書、日記和寫給光兒的叮嚀依日期排好。每一頁都有不同的筆勢，有些地方還留著看守所檢查過的痕跡。",
+      "這本冊子不是為了替誰下結論。你只想讓光兒有一天能讀見：在那些信裡，他的父親一直把家人放在心上。"
+    ]
+  }
+};
+
+const scenes = {
+  bank: {
+    label: "臺南・銀行大廳",
+    art: `<rect width="1000" height="700" fill="#34332e"/><rect y="0" width="1000" height="100" fill="#252522"/><g stroke="#777365" stroke-width="14"><path d="M100 80v460M300 80v460M500 80v460M700 80v460M900 80v460"/></g><g fill="#b5a990" opacity=".23"><rect x="30" y="115" width="120" height="340"/><rect x="230" y="115" width="120" height="340"/><rect x="430" y="115" width="120" height="340"/><rect x="630" y="115" width="120" height="340"/><rect x="830" y="115" width="120" height="340"/></g><path d="M0 560h1000v140H0Z" fill="#201e1a"/><g transform="translate(145 380)"><rect x="0" y="120" width="330" height="20" fill="#171716"/><rect x="35" y="140" width="18" height="170" fill="#191816"/><rect x="278" y="140" width="18" height="170" fill="#191816"/><path d="M40 118V30q120-80 250 0v88" fill="#252421" stroke="#151513" stroke-width="8"/><g fill="#aaa184"><rect x="85" y="48" width="24" height="35"/><rect x="135" y="38" width="24" height="45"/><rect x="185" y="50" width="24" height="33"/></g></g><g transform="translate(560 360)"><path d="M0 160h340v18H0Z" fill="#161615"/><path d="M20 160V35q140-62 280 0v125" fill="#22211e" stroke="#121211" stroke-width="8"/><g fill="#9c8b6b"><circle cx="92" cy="72" r="13"/><circle cx="170" cy="52" r="15"/><circle cx="246" cy="76" r="12"/></g><path d="M168 50v-52m0 0q-50-42-78 3 35 28 78-3m0 0q52-48 83-1-38 34-83 1" fill="#81724e"/></g>`,
+    hotspots: [{ id: "piano", icon: "♬", label: "琴譜", x: 39, y: 62 }]
+  },
+  desk: {
+    label: "臺南・家中書桌",
+    art: `<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#34332c"/><stop offset="1" stop-color="#1b1a17"/></linearGradient><radialGradient id="glow"><stop stop-color="#c1a06b" stop-opacity=".55"/><stop offset="1" stop-color="#c1a06b" stop-opacity="0"/></radialGradient></defs><rect width="1000" height="700" fill="url(#wall)"/><rect x="625" y="80" width="280" height="300" fill="#182023" stroke="#171816" stroke-width="18"/><path d="M765 80v300M625 230h280" stroke="#171816" stroke-width="13"/><g stroke="#aab1a9" opacity=".35" stroke-width="2"><path d="M680 95l-45 150M720 112l-46 135M860 90l-32 119"/></g><ellipse cx="425" cy="510" rx="440" ry="260" fill="url(#glow)"/><path d="M80 490h620v34H80Zm38 34v176h22V524m500 0v176h22V524" fill="#181815"/><g transform="translate(270 370) rotate(-4)"><rect width="320" height="210" fill="#c6bea8"/><path d="M25 42h270M25 78h150M25 105h170M25 132h140" stroke="#797469" stroke-width="8"/><path d="M24 24h270" stroke="#9e4338" stroke-width="7"/></g><g transform="translate(110 350)"><path d="M0 50h130l-15 80H15Z" fill="#897650"/><path d="M65 130v108" stroke="#665a42" stroke-width="14"/></g>`,
+    hotspots: [
+      { id: "letter19", icon: "✉", label: "第十九封信", x: 46, y: 72 },
+      { id: "oldLetter", icon: "✉", label: "舊信", x: 34, y: 78 }
+    ]
+  },
+  doorway: {
+    label: "臺南・住家門廊",
+    art: `<rect width="1000" height="700" fill="#222321"/><path d="M150 40h700v660H150Z" fill="#34342f" stroke="#151615" stroke-width="24"/><path d="M200 86h600v614H200Z" fill="#242522"/><path d="M490 86v614" stroke="#131412" stroke-width="12"/><circle cx="740" cy="385" r="13" fill="#b49b6a"/><path d="M0 530h1000v170H0Z" fill="#191a18"/><path d="M50 110l-35 190m165-180l-42 230m785-220l-40 205" stroke="#9ba5a0" stroke-width="4" opacity=".3"/>`,
+    hotspots: [{ id: "returned", icon: "✉", label: "退回的信", x: 54, y: 82 }]
+  },
+  prayer: {
+    label: "臺南・客廳禱告",
+    art: `<rect width="1000" height="700" fill="#292923"/><rect x="620" y="90" width="270" height="280" fill="#151c1f"/><path d="M755 90v280M620 230h270" stroke="#151715" stroke-width="12"/><path d="M100 500h800v30H100Zm45 30v170h20V530m650 0v170h20V530" fill="#191916"/><g transform="translate(360 360)"><path d="M0 0h150v110q-75 40-150 0Z" fill="#c3baa2"/><path d="M75 5v112M0 54h150" stroke="#8e8067" stroke-width="3"/><path d="M54 33h42m-21-21v42" stroke="#753f38" stroke-width="6"/></g><g fill="#151716"><circle cx="210" cy="465" r="35"/><path d="M150 600q-2-100 60-100t60 100Z"/><circle cx="790" cy="465" r="35"/><path d="M730 600q-2-100 60-100t60 100Z"/></g><path d="M478 458h50v-70h-50v70m25-98v-28" stroke="#b09b6d" stroke-width="12"/>`,
+    hotspots: [
+      { id: "bible", icon: "✚", label: "聖經", x: 50, y: 61 },
+      { id: "returned", icon: "✉", label: "退回的信", x: 76, y: 70 }
+    ]
+  },
+  search: {
+    label: "鳳山・尋訪途中",
+    art: `<rect width="1000" height="700" fill="#3c3a30"/><path d="M0 500q250-90 500 0t500 0v200H0Z" fill="#25251f"/><path d="M0 520q180-140 390-20t420-30q100-60 190-10v120H0Z" fill="#34352e"/><path d="M120 510V170h230v340m55 0V120h245v390m70 0V210h180v300" fill="#22231f" stroke="#151614" stroke-width="12"/><g fill="#b6a478" opacity=".5"><rect x="160" y="235" width="30" height="38"/><rect x="245" y="235" width="30" height="38"/><rect x="455" y="194" width="34" height="40"/><rect x="560" y="194" width="34" height="40"/><rect x="760" y="270" width="35" height="40"/></g><path d="M484 510V420q20-35 42 0v90" fill="#9f906a"/><path d="M0 575q220-25 440 0t560 0" stroke="#88816e" stroke-width="3" opacity=".4"/>`,
+    hotspots: [
+      { id: "bible", icon: "✚", label: "父親帶著的聖經", x: 52, y: 68 },
+      { id: "satchel", icon: "▣", label: "阿貴留下的小皮包", x: 69, y: 76 }
+    ]
+  },
+  letter: {
+    label: "臺南・九月來信",
+    art: `<rect width="1000" height="700" fill="#32302a"/><rect x="120" y="90" width="760" height="520" fill="#24231f" stroke="#161614" stroke-width="14"/><path d="M170 145h660v420H170Z" fill="#1e201e"/><path d="M225 540h550" stroke="#52483a" stroke-width="3"/><g transform="translate(360 220) rotate(-5)"><rect width="340" height="230" fill="#c6c0ac"/><path d="M0 0l170 125L340 0" fill="#e1d8c2" stroke="#847e70" stroke-width="4"/><path d="M0 230l122-112m218 112L218 118" fill="none" stroke="#847e70" stroke-width="4"/><circle cx="170" cy="125" r="13" fill="#93483c"/></g><path d="M100 610h800v90H100Z" fill="#191916"/>`,
+    hotspots: [{ id: "firstLetter", icon: "✉", label: "第一封回信", x: 53, y: 62 }]
+  },
+  nursery: {
+    label: "臺南・光兒出生後",
+    art: `<rect width="1000" height="700" fill="#35332d"/><rect x="650" y="80" width="240" height="270" fill="#182024" stroke="#171816" stroke-width="16"/><path d="M770 80v270M650 215h240" stroke="#151715" stroke-width="12"/><path d="M90 510h820v32H90Zm40 32v158h20V542m700 0v158h20V542" fill="#181815"/><g transform="translate(300 260)"><path d="M0 200q40-210 200-200t200 200l-40 160H40Z" fill="#827961"/><path d="M50 190q150-90 300 0l-30 135H80Z" fill="#b8ae98"/><ellipse cx="200" cy="165" rx="52" ry="40" fill="#c6bda8"/><path d="M170 175q30 20 60 0" stroke="#776f61" stroke-width="3" fill="none"/><path d="M130 218q70-42 140 0" stroke="#8c3d37" stroke-width="5" fill="none"/></g><g transform="translate(790 390)"><path d="M0 80q40-90 120-30" stroke="#89816d" stroke-width="12" fill="none"/><circle cx="30" cy="90" r="27" fill="#9c8e6e"/><circle cx="90" cy="55" r="20" fill="#9c8e6e"/></g>`,
+    hotspots: [
+      { id: "cradle", icon: "✦", label: "搖籃裡的光兒", x: 50, y: 62 },
+      { id: "firstLetter", icon: "✉", label: "阿貴的來信", x: 77, y: 73 }
+    ]
+  },
+  photograph: {
+    label: "臺南・寄往臺北",
+    art: `<rect width="1000" height="700" fill="#222320"/><path d="M80 535h840v165H80Z" fill="#191a17"/><g transform="translate(250 110) rotate(4)"><rect width="500" height="390" fill="#d0c8b2"/><rect x="25" y="25" width="450" height="340" fill="#6d756d"/><rect x="45" y="45" width="410" height="300" fill="#333b39"/><path d="M70 270q150-140 290-50t95 125H70Z" fill="#777966"/><ellipse cx="260" cy="180" rx="75" ry="85" fill="#bdb39d"/><path d="M195 210q70 40 136-5v100H195Z" fill="#c7bea9"/><rect x="70" y="290" width="360" height="45" fill="#7d796c"/></g><path d="M190 573l150-115" stroke="#a28d67" stroke-width="12" opacity=".45"/>`,
+    hotspots: [{ id: "photo", icon: "▣", label: "光兒的相片", x: 50, y: 59 }]
+  },
+  winter: {
+    label: "臺南・入冬以後",
+    art: `<rect width="1000" height="700" fill="#292b28"/><rect x="590" y="60" width="300" height="350" fill="#161e22" stroke="#171816" stroke-width="18"/><path d="M740 60v350M590 230h300" stroke="#171816" stroke-width="12"/><g stroke="#b0b8b2" stroke-width="3" opacity=".35"><path d="M650 75l-50 150m150-140l-55 145m115 15l-50 140"/></g><path d="M90 475h830v35H90Zm45 35v190h20V510m700 0v190h20V510" fill="#181917"/><g transform="translate(230 360)"><path d="M0 45h300v110H0Z" fill="#99896d"/><path d="M28 0h245v55H28Z" fill="#b8ad96"/><path d="M70 0v155m100-155v155m75-155v155" stroke="#ddd3bc" stroke-width="8" opacity=".6"/></g><g transform="translate(720 430)"><path d="M0 30h80l-8 120H8Z" fill="#887d63"/><path d="M40 30V0m0 0q-25-35 0-48 25 13 0 48" stroke="#d3a66d" stroke-width="5" fill="#d3a66d"/></g>`,
+    hotspots: [
+      { id: "clothes", icon: "▤", label: "寄去臺北的衣物", x: 39, y: 70 },
+      { id: "bible", icon: "✚", label: "聖經", x: 75, y: 61 }
+    ]
+  },
+  newspaper: {
+    label: "臺南・十一月二十九日",
+    art: `<rect width="1000" height="700" fill="#252421"/><rect x="0" y="0" width="1000" height="700" fill="#7e332d" opacity=".12"/><g transform="translate(205 90) rotate(-4)"><rect width="590" height="500" fill="#bbb6a5"/><rect x="26" y="24" width="538" height="70" fill="#454640"/><text x="295" y="73" text-anchor="middle" fill="#ded9ca" font-size="38" font-family="serif">臺南新報</text><path d="M38 130h510" stroke="#77796f" stroke-width="8"/><text x="295" y="225" text-anchor="middle" fill="#282824" font-size="34" font-family="serif">馬場町消息</text><path d="M58 260h470M58 290h420M58 320h460" stroke="#72746b" stroke-width="10"/><rect x="58" y="355" width="472" height="96" fill="#2c2d29"/><text x="294" y="419" text-anchor="middle" fill="#e5ddc8" font-size="42" font-family="serif">槍決</text></g><path d="M100 610q270-55 530 0t370 0" stroke="#7d3b33" stroke-width="8" opacity=".55"/>`,
+    hotspots: [
+      { id: "newspaper", icon: "▤", label: "報紙上的消息", x: 50, y: 56 },
+      { id: "cradle", icon: "✦", label: "懷裡的光兒", x: 84, y: 78 }
+    ]
+  },
+  train: {
+    label: "前往臺北的夜車",
+    art: `<rect width="1000" height="700" fill="#292b29"/><rect x="90" y="80" width="820" height="490" rx="20" fill="#363630" stroke="#171816" stroke-width="22"/><rect x="145" y="130" width="710" height="300" fill="#11191c"/><path d="M500 130v300" stroke="#181a18" stroke-width="16"/><g fill="#343b39"><rect x="190" y="300" width="80" height="130"/><rect x="335" y="260" width="42" height="170"/><rect x="680" y="280" width="110" height="150"/></g><g stroke="#9ca7a1" stroke-width="3" opacity=".28"><path d="M220 130l-70 160m210-160l-70 170m440-170l-60 180"/></g><path d="M0 570h1000v130H0Z" fill="#1a1b18"/><path d="M100 560h800v35H100Z" fill="#4a4941"/><g transform="translate(350 515)"><path d="M0 120q30-150 150-150t150 150v65H0Z" fill="#57584e"/><circle cx="150" cy="0" r="45" fill="#8d846d"/></g>`,
+    hotspots: [
+      { id: "bible", icon: "✚", label: "父親帶去的聖經", x: 51, y: 76 },
+      { id: "weddingPhoto", icon: "▣", label: "聖經裡的相片", x: 72, y: 68 }
+    ]
+  },
+  keepsake: {
+    label: "臺北・領回的遺物",
+    art: `<rect width="1000" height="700" fill="#282723"/><path d="M100 495h800v205H100Z" fill="#181816"/><g transform="translate(210 160)"><path d="M0 80q160-120 320 0v340q-160-120-320 0Z" fill="#91866b" stroke="#151513" stroke-width="12"/><path d="M320 80q160-120 320 0v340q-160-120-320 0Z" fill="#a1977c" stroke="#151513" stroke-width="12"/><path d="M320 80v340" stroke="#514b3d" stroke-width="8"/><path d="M245 190v112m-56-56h112" stroke="#744039" stroke-width="13"/><g transform="translate(360 198) rotate(3)"><rect width="200" height="145" fill="#d0c7b0"/><rect x="12" y="12" width="176" height="121" fill="#626b63"/><circle cx="100" cy="54" r="28" fill="#b9af98"/><path d="M42 118q58-80 116 0" fill="#b9af98"/></g></g><path d="M370 510h280v95H370Z" fill="#38352e"/>`,
+    hotspots: [{ id: "weddingPhoto", icon: "▣", label: "結婚照", x: 72, y: 62 }, { id: "bible", icon: "✚", label: "聖經", x: 49, y: 60 }]
+  },
+  archive: {
+    label: "臺南・多年以後",
+    art: `<rect width="1000" height="700" fill="#34332d"/><rect y="540" width="1000" height="160" fill="#1a1916"/><path d="M130 510h760v36H130Zm40 36v154h22V546m620 0v154h22V546" fill="#171715"/><g transform="translate(290 150)"><path d="M0 70q210-90 420 0v300q-210-90-420 0Z" fill="#bdb49e" stroke="#171715" stroke-width="12"/><path d="M420 70q150-90 300 0v300q-150-90-300 0Z" fill="#d0c6ae" stroke="#171715" stroke-width="12"/><path d="M420 70v300" stroke="#716650" stroke-width="7"/><path d="M56 126h302m-302 35h280m-280 35h288m-288 35h220" stroke="#8c8574" stroke-width="7"/><path d="M470 126h205m-205 35h220m-220 35h190m-190 35h220" stroke="#918a78" stroke-width="7"/></g><g transform="translate(735 380)"><circle cx="30" cy="0" r="36" fill="#9c8d70"/><path d="M-25 40h112l-22 150H-5Z" fill="#5b655b"/><path d="M0 45l-55 95m115-95 54 94" stroke="#9c8d70" stroke-width="18"/></g>`,
+    hotspots: [
+      { id: "diary", icon: "▤", label: "裝訂成冊的日記", x: 49, y: 58 },
+      { id: "lastLetter", icon: "✉", label: "最後的信", x: 73, y: 69 },
+      { id: "cradle", icon: "✦", label: "搖籃旁的光兒", x: 88, y: 70 }
+    ]
+  }
+};
+
+const nodes = {
+  bank: {
+    chapter: "序章｜雨季",
+    scene: "bank",
+    date: "一九五〇年夏末・午後",
+    text: "臺南的雨下了一整天。銀行大廳裡，同事林先生辦婚禮，請我彈琴。我頭痛得厲害，還是把曲子彈完。掌聲停下來時，我忽然想起阿貴的信已經好久沒到了。",
+    hotspots: ["piano"],
+    choices: [
+      { text: "回家寫下第十九封信。", next: "write" },
+      { text: "先問問收發室，今天有沒有我的信。", next: "write", response: "收發桌上沒有潮州寄來的信。你把空著的手收回袖口，等下班再說。" }
+    ]
+  },
+  write: {
+    chapter: "第一章｜第十九封信",
     scene: "desk",
+    date: "同日・夜",
+    text: "晚飯後，你坐到熟悉的桌前。日常瑣事一件件寫下來，寫到最後，才發現最想問的事仍然沒有寫出口。明早寄出，快的話，後天就會到潮州。",
+    hotspots: ["letter19", "oldLetter"],
     choices: [
-      { text: "先仔細讀讀報紙的角落，找出被裁掉的地址。", next: "clipping" },
-      { text: "撥下報紙上的電話號碼。", next: "phone" },
-      { text: "去三樓敲林見安的門。", next: "hallway" }
+      { text: "把信封好，明早交給郵差。", next: "waiting" },
+      { text: "讀一遍舊信，再把新信收進抽屜。", next: "waiting", response: "舊信裡的近況都很平常。你把兩封信疊在一起，告訴自己雨季會耽誤郵路。" }
     ]
   },
-  clipping: {
-    chapter: "序章 · 修正帶",
-    text: "報頭下面壓著一層透明膠帶。你借著檯燈翻了翻背面，發現「楊槐路」原本被修正帶塗過。底下露出零星墨跡，像是有人臨時改了地址。電話旁邊畫著一個小小的折角，和報紙上的版面格格不入。",
-    location: "【凌晨 01:24　住處書房．報紙背面】",
-    scene: "clipping",
+  waiting: {
+    chapter: "第一章｜沒有回信",
+    scene: "desk",
+    date: "隔日・銀行",
+    text: "隔天照常上班，你卻總留意收發室的動靜。一天過去，沒有回信，也沒有從潮州打來的長途電話。晚飯時，父親看出你心神不寧。",
+    hotspots: ["oldLetter"],
     choices: [
-      { text: "記下露出的墨跡，再撥通電話。", next: "phone" },
-      { text: "把報紙塞進外套，去三樓看看。", next: "hallway" }
+      { text: "把心裡的擔心告訴父親。", next: "prayer" },
+      { text: "先說服自己：也許只是工作忙、信路遲了。", next: "prayer", response: "你把不安留在心裡。父親沒有追問，只把飯菜往你面前挪近了一些。" }
     ]
   },
-  phone: {
-    chapter: "序章 · 等待",
-    text: "撥號聲響了六遍。第七遍時，隔壁牆上傳來一聲輕響。電話那頭仍舊沒有人接，但你聽見自己家門廊裡傳來熟悉的滴水聲——雨天沒有人會把雨從樓梯間帶進來。接著，門縫下滑出一張白色紙條。",
-    location: "【凌晨 01:29　住處玄關】",
-    scene: "note",
+  prayer: {
+    chapter: "第一章｜家中的禱告",
+    scene: "prayer",
+    date: "星期三・夜",
+    text: "你們猜他或許被派去偏遠地方，也可能病了。禱告時，前陣子報紙上那些學生與知識分子被帶走的消息又浮上心頭。沒有人把那個猜測說完整。",
+    hotspots: ["bible"],
     choices: [
-      { text: "先查看門縫裡的紙條。", next: "note" },
-      { text: "屏住呼吸，等牆外的腳步聲過去。", next: "hallway" }
+      { text: "陪父親禱告，等到明天中午。", next: "returned" },
+      { text: "把報上的消息說出來，請父親託人打聽。", next: "returned", response: "父親沉默了好一會兒，最後說：若明天中午仍沒有消息，他就去問問新營那邊。" }
     ]
   },
-  hallway: {
-    chapter: "序章 · 樓梯",
-    text: "樓梯間比想像中冷。三樓平台上的地板蠟早已磨舊，林家的門下沒有燈光。門把手微微晃了一下，彷彿只要碰一下就會開。你抬頭看向消防標誌——箭頭指向隔壁；林家門牌旁貼著一張新貼紙：請勿在雨夜敲門。",
-    location: "【凌晨 01:34　楊槐路公寓．三樓】",
-    scene: "hallway",
+  returned: {
+    chapter: "第一章｜原封退回",
+    scene: "doorway",
+    date: "隔日・銀行",
+    text: "午休時，工友來說潮州瘧疾研究所的吳先生找你。他神情凝重，把前幾天寄出的那封信交還給你。信封沒有拆開，郵路也沒有替它帶去任何答案。",
+    hotspots: ["returned"],
     choices: [
-      { text: "轉開門把手。", next: "inside" },
-      { text: "沿著貼紙上的箭頭走向消防通道。", next: "escape" }
+      { text: "聽吳先生說完他帶來的消息。", next: "newsFromWu" },
+      { text: "先看清楚退件上的印記。", next: "newsFromWu", response: "印記冷硬又模糊。你再看不下去，只能等吳先生開口。" }
     ]
   },
-  note: {
-    chapter: "序章 · 白紙",
-    text: "紙條只寫了一行：「別等雨停。雨停以後，我不在樓上。」字跡很輕，像是怕墨跡被人聽見。背面還留著兩個小時前的水漬，還有一個地址：楊槐路 28 號，二樓。",
-    location: "【凌晨 01:32　住處玄關．紙條背面】",
-    scene: "note",
+  newsFromWu: {
+    chapter: "第一章｜託來的話",
+    scene: "prayer",
+    date: "同日・家中",
+    text: "父親急忙把你叫回家。吳先生已先去找過父親：阿貴被帶走了。他離開前只託人轉告，可能與學生時代參加自治會有關，覺得事情不會太嚴重。為了不留下牽連家人的證據，那封退回的信最後被燒掉。",
+    hotspots: ["returned", "bible"],
     choices: [
-      { text: "拿著紙條去三樓確認。", next: "hallway" },
-      { text: "從窗戶望向樓下的街道。", next: "street" }
+      { text: "讓父親先趕去新營通知他的養父母。", next: "newying" },
+      { text: "陪父親把信的事處理完，再一起想辦法。", next: "newying", response: "火光很小，紙邊先捲起來。你沒有把信上的字再讀一次。" }
     ]
   },
-  inside: {
-    chapter: "第一幕 · 空房間",
-    text: "門沒有鎖。客廳只剩下一個空杯、幾雙晾乾的拖鞋，和一盆葉尖發黃的薄荷。窗臺上放著一台沒來得及關機的收音機，正在播氣象預報：此後一週都不會放晴。你忽然聽見身後傳來茶水沸騰的聲音——可是林家沒有開火。",
-    location: "【凌晨 01:38　林宅．客廳】",
-    scene: "room",
+  newying: {
+    chapter: "第一章｜尋人",
+    scene: "search",
+    date: "同日・新營",
+    text: "父親冒雨趕到新營，向阿貴的養父母報告消息。那晚他很晚才回到家。你們沒有新的線索，只能在客廳再一次為遠方的人禱告。",
+    hotspots: ["bible"],
     choices: [
-      { text: "關掉收音機，循著聲音找廚房。", next: "kitchen" },
-      { text: "回到自己家，報警並帶走報紙。", next: "ending" }
+      { text: "等父親回來，再商量下一步。", next: "belongings" },
+      { text: "把家裡的聯絡地址重新抄一遍。", next: "belongings" }
     ]
   },
-  escape: {
-    chapter: "第一幕 · 消防通道",
-    text: "消防門在你身後輕輕合上，雨立刻在鐵欄杆上敲得更響。樓梯往下只到一樓，往上卻多出一層你沒印象的四樓。四樓盡頭的窗戶透出一盞燈。燈下站著一個人，正在把報紙一張張折成紙船。",
-    location: "【凌晨 01:41　楊槐路公寓．消防通道】",
-    scene: "hallway",
+  belongings: {
+    chapter: "第一章｜留下的小皮包",
+    scene: "search",
+    date: "星期六・臺南",
+    text: "你身體不舒服，在家休養。瘧疾研究所的謝先生特地來訪，詢問事情經過，並交還阿貴留下的小皮包。捧著熟悉的皮革，你仍不知道他被帶去了哪裡。",
+    hotspots: ["satchel", "bible"],
     choices: [
-      { text: "繼續上樓。", next: "kitchen" },
-      { text: "把紙條塞進門縫，原路回家。", next: "ending" }
+      { text: "把皮包收好，讓父親繼續打聽。", next: "search" },
+      { text: "先問清楚謝先生最後一次見到阿貴的地方。", next: "search", response: "謝先生只能說出他所知道的片段，沒有哪一段能帶你找到他。" }
     ]
   },
-  street: {
-    chapter: "序章 · 街燈",
-    text: "街燈在雨裡晃成一圈圈黃霧。一名外送員停在楊槐路口，低頭看了看手機，又抬頭望向樓上。停在路邊的腳踏車後座綁著一個綠色保溫袋，袋口露出一張與報紙相同的折角。",
-    location: "【凌晨 01:44　楊槐路口】",
-    scene: "street",
+  search: {
+    chapter: "第一章｜尋人",
+    scene: "search",
+    date: "星期一・鳳山",
+    text: "連日失眠後，父親帶著一本聖經動身前往鳳山。透過教友和衛生局的人幫忙，他終於得知阿貴確實入獄，卻早已被押往臺北看守所。跑遍幾個地方，還是沒能見到人。",
+    hotspots: ["bible", "satchel"],
     choices: [
-      { text: "下樓跟上外送員。", next: "kitchen" },
-      { text: "關上窗，等到天亮。", next: "ending" }
+      { text: "寫信託住在臺北的妹妹打聽消息。", next: "longWait" },
+      { text: "先把他留下的小皮包收好，等父親回來再商量。", next: "longWait" }
     ]
   },
-  kitchen: {
-    chapter: "第一幕 · 還有熱氣",
-    text: "廚房裡的水壺蓋已經旋緊，爐火卻是冷的。你找到林見安的通訊錄；最後一頁畫著一座橋，橋下寫著一個名字：陳棲。今天凌晨還有一筆紀錄，只有三個字：「她還在」。窗外的雨突然停了一瞬。",
-    location: "【凌晨 01:49　林宅．廚房】",
-    scene: "kitchen",
+  longWait: {
+    chapter: "第二章｜漫長的等候",
+    scene: "prayer",
+    date: "數月後・臺南",
+    text: "星期三的家庭禱告成了日子的刻度。三個多月裡，看守所沒有消息。你想問他好不好，卻找不到可以寄出的地址，也不知道哪一句話能平安抵達。",
+    hotspots: ["bible"],
     choices: [
-      { text: "撥通陳棲的電話。", next: "ending" },
-      { text: "沿著通訊錄上的橋走過去。", next: "ending" },
-      { text: "守在林見安的客廳，等天亮。", next: "ending" }
+      { text: "把每週的禱告都記在日記裡。", next: "firstLetter" },
+      { text: "每天留意信差，等一封不知何時會來的信。", next: "firstLetter" }
+    ]
+  },
+  firstLetter: {
+    chapter: "第二章｜九月十六日",
+    scene: "letter",
+    date: "下午四點・臺南",
+    text: "九月十六日下午，終於收到阿貴的第一封信。全家懸著的心稍稍放下：他還在，也記掛著家。你有好多話想說，最後決定先寫些能讓他安心的事。",
+    hotspots: ["firstLetter"],
+    choices: [
+      { text: "寫信告訴他，家裡一切平安。", next: "wifeLetter" },
+      { text: "把父親和妹妹的問候也一併寫進去。", next: "wifeLetter", response: "信裡多了每個人的名字。你希望他讀到時，能感覺家裡仍圍在他身旁。" }
+    ]
+  },
+  wifeLetter: {
+    chapter: "第二章｜隔著信紙",
+    scene: "letter",
+    date: "九月十九日・夜",
+    text: "你告訴他全家都平安，盼他照顧身體，也盼他早日回來。其實你快要生產了，最想去臺北看他，卻只能把這句遺憾留在信裡。",
+    hotspots: ["firstLetter"],
+    choices: [
+      { text: "把信寄出，祈禱他能收到。", next: "birth" },
+      { text: "把信摺好，隔天再寄。", next: "birth" }
+    ]
+  },
+  birth: {
+    chapter: "第二章｜光兒",
+    scene: "nursery",
+    date: "入秋・臺南",
+    text: "光兒出生了。孩子特別愛哭，也特別惹人疼。你常看著他出了神：他還沒見過父親，而你只能把父親的聲音留在每週寄來的信裡。",
+    hotspots: ["cradle"],
+    choices: [
+      { text: "把孩子的名字和近況寫給阿貴。", next: "fatherLetter" },
+      { text: "先抱著光兒，等他睡熟後再寫信。", next: "fatherLetter" }
+    ]
+  },
+  fatherLetter: {
+    chapter: "第二章｜寫給孩子",
+    scene: "nursery",
+    date: "十月・清晨",
+    text: "阿貴在信裡向岳父問起光兒，寫下歉意，也叮嚀孩子聽家人的教導、平安長大。讀著那些字，你彷彿看見他在另一個房間裡，努力想像孩子睡著或哭鬧的樣子。",
+    hotspots: ["cradle", "firstLetter"],
+    choices: [
+      { text: "把這封信留給光兒長大後讀。", next: "photo" },
+      { text: "現在就輕聲讀給光兒聽。", next: "photo", response: "孩子聽不懂信裡的話，只在你停下時眨了眨眼。你把信收好，等他長大再說。" }
+    ]
+  },
+  photo: {
+    chapter: "第二章｜寄一張相片",
+    scene: "photograph",
+    date: "十一月・臺南",
+    text: "光兒又長大一些，咿呀聲像有許多話。你把他的相片寄去臺北。阿貴回信說，他看了很久，想著孩子長大後的模樣，也盼他將來走進醫學的世界。",
+    hotspots: ["photo"],
+    choices: [
+      { text: "把回信放在搖籃旁，陪光兒睡一會兒。", next: "winter" },
+      { text: "把相片和信都收進抽屜。", next: "winter" }
+    ]
+  },
+  winter: {
+    chapter: "第二章｜冬衣與聖誕",
+    scene: "winter",
+    date: "十一月下旬・臺南",
+    text: "天氣冷了，你和妹妹替阿貴整理幾件衣服。聖誕節快到，他在信裡提起光兒的禮物；你也盼著有一天能全家團聚。這星期的信還沒來，不知道衣服夠不夠暖。",
+    hotspots: ["clothes", "bible"],
+    choices: [
+      { text: "把摺好的衣物交給郵差。", next: "knock" },
+      { text: "再檢查一次衣物，確認沒有漏掉厚外套。", next: "knock" }
+    ]
+  },
+  knock: {
+    chapter: "第三章｜報紙",
+    scene: "newspaper",
+    date: "十一月二十九日・中午",
+    text: "中午過後，熟識的友人急促敲門，手裡捏著一份被雨打皺的報紙。他說不出完整的話。你接過報紙，先聞到濕紙和油墨的味道，再看見阿貴的名字。",
+    hotspots: ["newspaper"],
+    choices: [
+      { text: "自己把報紙上的消息讀完。", next: "execution" },
+      { text: "請父親告訴你，報紙寫了什麼。", next: "execution" }
+    ]
+  },
+  execution: {
+    chapter: "第三章｜馬場町",
+    scene: "newspaper",
+    date: "十一月二十九日・臺南",
+    text: "報紙寫著：阿貴已於前一日清晨在臺北馬場町遭到槍決。光兒在你懷裡哭起來，你這才發現自己一直屏住呼吸。那一天的聲音好像全被抽走，只剩孩子的哭聲和紙上的黑字。",
+    hotspots: ["newspaper", "cradle"],
+    choices: [
+      { text: "陪父親和妹妹連夜北上。", next: "taipei" },
+      { text: "先讓父親安排北上，你抱著光兒準備出發。", next: "taipei" }
+    ]
+  },
+  taipei: {
+    chapter: "第三章｜最後一面",
+    scene: "train",
+    date: "隔日・臺北",
+    text: "火車一路向北。到了臺北，你們領回遺物，也確認了再沒有等信的可能。阿貴的聖經還在，裡面夾著你們的結婚照。你沒有帶光兒見過父親，照片成了他們唯一一起留下的影像。",
+    hotspots: ["bible", "weddingPhoto"],
+    choices: [
+      { text: "把聖經和相片一起帶回臺南。", next: "homeAgain" },
+      { text: "請父親替你收好相片，先抱緊光兒。", next: "homeAgain" }
+    ]
+  },
+  homeAgain: {
+    chapter: "尾聲｜安靜下來的家",
+    scene: "archive",
+    date: "數日後・臺南",
+    text: "回到家，日子忽然空了。再也不必在星期二守著門口等信，也不必半夜寫信報平安。你抱著光兒坐在窗邊，翻出阿貴留下的最後幾封信。",
+    hotspots: ["lastLetter", "diary", "cradle"],
+    choices: [
+      { text: "讀完最後一封信，再整理他的日記。", next: "archive" },
+      { text: "先把每封家書依照日期排好。", next: "archive" }
+    ]
+  },
+  archive: {
+    chapter: "尾聲｜留給光兒",
+    scene: "archive",
+    date: "多年以後・家中",
+    text: "你把家書、日記和寫給光兒的叮嚀一頁頁整理裝訂。這些文字不會替他回答所有問題，但能讓他知道：在那些分隔兩地的日子裡，父親一直記掛著他。",
+    hotspots: ["diary", "lastLetter"],
+    choices: [
+      { text: "把冊子放進書櫃，等光兒長大。", next: "ending" },
+      { text: "從第一頁開始，讀給光兒聽。", next: "ending" }
     ]
   },
   ending: {
-    chapter: "第一幕 · 尚未落幕",
-    text: "檯燈芯裡剩下的油快燒盡了。窗外，雨又開始細細地下。你把報紙、紙條和通訊錄放在桌上，才發現三張紙的折痕拼成一條路——終點寫著一個地址，和自己家門牌只差了一間。",
-    location: "【凌晨 02:03　住處玄關．盡頭】",
-    scene: "ending",
-    choices: [
-      { text: "重新讀一遍今晚發生的事。", next: "opening" }
-    ]
+    chapter: "家書裡的名字",
+    scene: "archive",
+    date: "故事暫告一段落",
+    text: "信紙泛黃了，字跡卻還在。光兒終有一天會讀到這些日記，知道一個家如何在失去之後，仍用記憶把彼此連在一起。",
+    hotspots: ["diary"],
+    choices: [{ text: "重新翻開第一頁。", next: "bank" }]
   }
 };
 
-const narrative = document.querySelector("#narrative");
-const choices = document.querySelector("#choices");
-const continueButton = document.querySelector("#continueButton");
-const chapter = document.querySelector("#chapter");
-const storyCopy = document.querySelector("#storyCopy");
-const soundButton = document.querySelector("#soundButton");
-const locationLabel = document.querySelector("#location");
 const sceneArt = document.querySelector("#sceneArt");
-let current = "opening";
+const hotspots = document.querySelector("#hotspots");
+const chapter = document.querySelector("#chapter");
+const locationLabel = document.querySelector("#location");
+const narrative = document.querySelector("#narrative");
+const narrationLabel = document.querySelector("#narrationLabel");
+const choices = document.querySelector("#choices");
+const objectCount = document.querySelector("#objectCount");
+const objectDialog = document.querySelector("#objectDialog");
+const objectTitle = document.querySelector("#objectTitle");
+const objectPage = document.querySelector("#objectPage");
+const pageCount = document.querySelector("#pageCount");
+const pageBack = document.querySelector("#pageBack");
+const pageForward = document.querySelector("#pageForward");
+const dialogClose = document.querySelector("#dialogClose");
+const tapHint = document.querySelector("#tapHint");
 
-const sceneTemplates = {
-  desk: () => `
-    <svg viewBox="0 0 1600 900" role="presentation">
-      <defs>
-        <linearGradient id="desk-wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#37413f"/><stop offset=".7" stop-color="#202725"/><stop offset="1" stop-color="#111615"/></linearGradient>
-        <radialGradient id="desk-light"><stop stop-color="#edcf91" stop-opacity=".65"/><stop offset=".5" stop-color="#b49760" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#desk-wall)"/>
-      <ellipse cx="610" cy="650" rx="720" ry="380" fill="url(#desk-light)"/>
-      <rect x="106" y="630" width="760" height="34" fill="#171917"/><rect x="150" y="664" width="30" height="236" fill="#151816"/><rect x="790" y="664" width="30" height="236" fill="#151816"/>
-      <g transform="translate(380 552) rotate(-3)">
-        <rect width="390" height="250" rx="4" fill="#bab8a7"/><rect x="22" y="22" width="346" height="34" fill="#54584f"/><text x="195" y="46" text-anchor="middle" fill="#dedcca" font-size="22" font-family="serif">東城晚報</text>
-        <rect x="30" y="78" width="218" height="13" fill="#7d8072"/><rect x="30" y="103" width="218" height="8" fill="#929487"/><rect x="30" y="123" width="218" height="8" fill="#929487"/>
-        <rect x="268" y="78" width="100" height="150" fill="#76796b"/><text x="318" y="112" text-anchor="middle" fill="#e2e0d3" font-size="16" font-family="serif">失聯者</text><text x="318" y="142" text-anchor="middle" fill="#e2e0d3" font-size="20" font-family="serif">林見安</text>
-      </g>
-      <g transform="translate(178 540)"><ellipse cx="70" cy="96" rx="115" ry="18" fill="#171916"/><rect x="64" y="0" width="14" height="98" fill="#74674e"/><path d="M0 28Q70-28 140 28L122 48Q70 5 18 48Z" fill="#927d50"/><ellipse cx="70" cy="30" rx="70" ry="20" fill="#cbb579"/></g>
-      <g transform="translate(760 590)"><ellipse cx="0" cy="0" rx="42" ry="13" fill="#656961"/><path d="M-38-2l8 64q30 18 60 0l8-64Z" fill="#85877b"/><path d="M38 12q50 0 43 32-7 26-43 16" fill="none" stroke="#85877b" stroke-width="10"/></g>
-      <g transform="translate(890 140)"><rect width="600" height="490" fill="#10191d" stroke="#151918" stroke-width="18"/><rect x="18" y="18" width="564" height="454" fill="#1c292c"/><line x1="300" y1="18" x2="300" y2="472" stroke="#151b1c" stroke-width="16"/><line x1="18" y1="240" x2="582" y2="240" stroke="#151b1c" stroke-width="15"/><g stroke="#8ca0a1" stroke-width="3" opacity=".25" class="rain-line"><path d="M60 20l-28 120M140 30l-38 150M230 15l-35 130M420 20l-38 155M510 50l-31 130M540 180l-40 150"/></g></g>
-    </svg>`,
-  clipping: () => `
-    <svg viewBox="0 0 1600 900" role="presentation">
-      <rect width="1600" height="900" fill="#242a28"/><rect x="0" y="0" width="1600" height="900" fill="#c7a968" opacity=".07"/>
-      <ellipse cx="800" cy="760" rx="620" ry="300" fill="#d0ad70" opacity=".12"/>
-      <g transform="translate(380 145) rotate(-2)">
-        <rect width="840" height="610" rx="8" fill="#c1bfaa"/><rect x="54" y="52" width="732" height="84" fill="#62665c"/><text x="420" y="112" text-anchor="middle" fill="#e2e0d2" font-size="52" font-family="serif">東城晚報</text>
-        <rect x="68" y="178" width="430" height="22" fill="#777a6e"/><rect x="68" y="218" width="430" height="14" fill="#8d907f"/><rect x="68" y="248" width="430" height="14" fill="#8d907f"/>
-        <rect x="530" y="178" width="250" height="336" fill="#76796a"/><text x="655" y="236" text-anchor="middle" fill="#e2e0d3" font-size="28" font-family="serif">失聯者</text><text x="655" y="292" text-anchor="middle" fill="#e2e0d3" font-size="34" font-family="serif">林見安</text>
-        <rect x="68" y="292" width="430" height="14" fill="#8d907f"/><rect x="68" y="322" width="430" height="14" fill="#8d907f"/><rect x="68" y="352" width="430" height="14" fill="#8d907f"/>
-        <rect x="530" y="178" width="250" height="24" fill="#b5a99a" opacity=".6"/><path d="M550 560q40-180 140-118t128 118" fill="none" stroke="#6b4d42" stroke-width="18" opacity=".48"/>
-      </g>
-      <circle cx="1180" cy="590" r="88" fill="#1a1d1b" opacity=".7"/><circle cx="1180" cy="590" r="58" fill="#d0b27d" opacity=".25"/>
-    </svg>`,
-  note: () => `
-    <svg viewBox="0 0 1600 900" role="presentation">
-      <rect width="1600" height="900" fill="#1d2422"/><rect x="0" y="0" width="1600" height="900" fill="#a7b0aa" opacity=".04"/>
-      <rect x="270" y="90" width="1060" height="700" rx="12" fill="#252b29" stroke="#111514" stroke-width="22"/>
-      <rect x="320" y="140" width="960" height="600" fill="#252d2b"/><rect x="700" y="140" width="18" height="600" fill="#171b1a"/><rect x="320" y="430" width="960" height="16" fill="#171b1a"/>
-      <g transform="translate(760 320)"><rect width="430" height="300" rx="6" fill="#c5c1ac"/><path d="M38 70h354M38 115h280M38 160h330M38 205h220" stroke="#77796e" stroke-width="12"/><text x="215" y="272" text-anchor="middle" fill="#64665c" font-size="28" font-family="serif">楊槐路 28 號，二樓</text></g>
-      <g transform="translate(250 500)"><ellipse cx="210" cy="260" rx="300" ry="55" fill="#101311"/><rect x="0" y="0" width="420" height="260" rx="22" fill="#1e2522"/><rect x="35" y="35" width="350" height="190" rx="18" fill="#343d39"/></g>
-    </svg>`,
-  hallway: () => `
-    <svg viewBox="0 0 1600 900" role="presentation">
-      <defs><linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#303936"/><stop offset="1" stop-color="#151918"/></linearGradient></defs>
-      <rect width="1600" height="900" fill="url(#hall)"/><polygon points="420,900 1180,900 1010,180 590,180" fill="#1a201e"/>
-      <g fill="#454c48"><rect x="0" y="0" width="210" height="900"/><rect x="1390" y="0" width="210" height="900"/><rect x="210" y="0" width="1180" height="30"/></g>
-      <polygon points="590,180 1010,180 1180,900 420,900" fill="#252c29"/>
-      <rect x="635" y="260" width="330" height="470" rx="4" fill="#151917" stroke="#46504c" stroke-width="16"/>
-      <rect x="675" y="300" width="250" height="430" fill="#202724"/><circle cx="875" cy="520" r="14" fill="#a99a75"/>
-      <rect x="690" y="242" width="220" height="46" fill="#b2b09f"/><text x="800" y="273" text-anchor="middle" fill="#333833" font-size="24" font-family="serif">三樓 307</text>
-      <g transform="translate(710 670)"><rect width="180" height="150" fill="#8d8a78" opacity=".14"/><text x="90" y="82" text-anchor="middle" fill="#d8d2bd" font-size="20" font-family="serif">請勿在雨夜敲門</text></g>
-      <g class="rain-line" stroke="#9cacaa" stroke-width="4" opacity=".16"><path d="M230 80l-60 230M390 40l-75 280M1270 70l-65 240M1430 30l-80 300"/></g>
-    </svg>`,
-  room: () => `
-    <svg viewBox="0 0 1600 900" role="presentation">
-      <rect width="1600" height="900" fill="#262c29"/><rect y="700" width="1600" height="200" fill="#171c1a"/>
-      <rect x="960" y="120" width="470" height="450" fill="#172127" stroke="#111615" stroke-width="18"/><rect x="978" y="138" width="434" height="414" fill="#1e2b2e"/>
-      <g fill="#2e3936"><rect x="1050" y="410" width="70" height="142"/><rect x="1140" y="350" width="48" height="202"/><rect x="1230" y="390" width="110" height="162"/></g>
-      <rect x="200" y="520" width="560" height="32" fill="#171916"/><rect x="230" y="552" width="28" height="348" fill="#141614"/><rect x="700" y="552" width="28" height="348" fill="#141614"/>
-      <g transform="translate(410 430)"><rect width="210" height="260" rx="8" fill="#6e7a72"/><ellipse cx="105" cy="50" rx="130" ry="32" fill="#839087"/><rect x="20" y="48" width="170" height="190" rx="5" fill="#69756e"/></g>
-      <g transform="translate(680 590)"><path d="M0 0h160l-20 180H20Z" fill="#77705b"/><rect x="-15" y="-30" width="190" height="30" rx="5" fill="#8f8468"/></g>
-      <g transform="translate(930 620)"><rect width="160" height="210" rx="70" fill="#222724"/><rect x="-25" y="180" width="210" height="24" rx="12" fill="#171b19"/></g>
-    </svg>`,
-  kitchen: () => `
-    <svg viewBox="0 0 1600 900" role="presentation">
-      <rect width="1600" height="900" fill="#343936"/><rect y="660" width="1600" height="240" fill="#1a201d"/>
-      <rect x="180" y="150" width="540" height="510" fill="#252a27" stroke="#161a18" stroke-width="18"/><rect x="220" y="190" width="460" height="430" fill="#303735"/>
-      <rect x="760" y="540" width="650" height="35" fill="#171916"/><rect x="760" y="575" width="650" height="210" fill="#1d221f"/><rect x="790" y="600" width="590" height="160" fill="#292f2c"/>
-      <g transform="translate(980 430)"><ellipse cx="110" cy="112" rx="120" ry="20" fill="#171916"/><path d="M20 110l20 140q70 20 140 0l20-140Z" fill="#83887c"/><ellipse cx="110" cy="110" rx="68" ry="12" fill="#4a504b"/><path d="M200 130q85 0 70 58-12 40-70 28" fill="none" stroke="#83887c" stroke-width="16"/></g>
-      <g transform="translate(1120 190)"><rect width="260" height="220" fill="#b1b0a0" opacity=".12"/><text x="130" y="70" text-anchor="middle" fill="#d6d1bd" font-size="26" font-family="serif">通訊錄</text><path d="M40 100h180M40 145h130M40 190h155" stroke="#bab6a4" stroke-width="10" opacity=".5"/></g>
-    </svg>`,
-  street: () => `
-    <svg viewBox="0 0 1600 900" role="presentation">
-      <defs><linearGradient id="street-bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#172129"/><stop offset="1" stop-color="#0e1415"/></linearGradient></defs>
-      <rect width="1600" height="900" fill="url(#street-bg)"/><rect y="650" width="1600" height="250" fill="#111616"/>
-      <g fill="#2b3433"><rect x="120" y="210" width="240" height="440"/><rect x="430" y="130" width="260" height="520"/><rect x="980" y="250" width="290" height="400"/><rect x="1340" y="100" width="180" height="550"/></g>
-      <g fill="#b3a36f" opacity=".45"><rect x="155" y="280" width="24" height="22"/><rect x="480" y="210" width="28" height="25"/><rect x="1040" y="330" width="26" height="24"/><rect x="1380" y="180" width="22" height="24"/></g>
-      <g transform="translate(720 590)" class="slow-float"><circle cx="0" cy="80" r="62" fill="#17201e"/><circle cx="0" cy="-20" r="36" fill="#73796f"/><rect x="-38" y="10" width="76" height="150" rx="30" fill="#48564f"/><rect x="38" y="120" width="180" height="28" rx="14" fill="#26302d"/><rect x="150" y="72" width="120" height="80" rx="10" fill="#7b8d80"/></g>
-      <g class="rain-line" stroke="#9cacaa" stroke-width="4" opacity=".22"><path d="M90 20l-50 180M300 40l-70 230M560 20l-55 210M820 30l-60 220M1120 10l-70 260M1420 50l-65 230"/></g>
-    </svg>`,
-  ending: () => `
-    <svg viewBox="0 0 1600 900" role="presentation">
-      <rect width="1600" height="900" fill="#1b211f"/><ellipse cx="800" cy="760" rx="650" ry="260" fill="#b99b62" opacity=".12"/>
-      <g transform="translate(300 150)"><rect width="1000" height="560" rx="8" fill="#1d2421" stroke="#111513" stroke-width="20"/><rect x="50" y="50" width="900" height="460" fill="#252d29"/>
-      <g transform="translate(260 220) rotate(-8)"><rect width="480" height="320" fill="#c1bea9"/><path d="M45 70h390M45 120h300M45 170h350M45 220h240" stroke="#858779" stroke-width="14"/></g>
-      <g transform="translate(420 280)"><path d="M0 120L150 40l150 80-150 80Z" fill="#b8b4a1" opacity=".9"/><text x="150" y="72" text-anchor="middle" fill="#55584f" font-size="22" font-family="serif">終點：舊地址</text></g></g>
-      <g class="slow-float" transform="translate(1220 650)"><ellipse cx="0" cy="90" rx="110" ry="20" fill="#101310"/><circle cx="0" cy="0" r="45" fill="#7c806e"/><rect x="-42" y="30" width="84" height="150" rx="35" fill="#4a514b"/></g>
-    </svg>`
-};
+let currentNode = "bank";
+let openItem = null;
+let openPage = 0;
+let lastHotspotId = "";
+let currentResponse = "";
+const readItems = new Set();
 
 function render() {
-  const node = nodes[current];
+  const node = nodes[currentNode];
+  const scene = scenes[node.scene];
   chapter.textContent = node.chapter;
-  narrative.textContent = node.text;
-  locationLabel.textContent = node.location || "【時間未定　地點未知】";
+  locationLabel.textContent = node.date;
+  narrative.textContent = currentResponse || node.text;
+  narrationLabel.textContent = currentNode === "ending" ? "淑姿的日記・最後一頁" : "淑姿的日記";
   sceneArt.dataset.changing = "true";
-  sceneArt.innerHTML = sceneTemplates[node.scene]?.() || sceneTemplates.desk();
-  requestAnimationFrame(() => {
-    sceneArt.dataset.changing = "false";
+  sceneArt.innerHTML = `<svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" role="presentation">${scene.art}</svg>`;
+  requestAnimationFrame(() => { sceneArt.dataset.changing = "false"; });
+
+  hotspots.replaceChildren();
+  (node.hotspots || []).forEach((itemId) => {
+    const item = items[itemId];
+    const point = scene.hotspots.find((hotspot) => hotspot.id === itemId);
+    if (!point) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `hotspot${readItems.has(itemId) ? " hotspot-seen" : ""}`;
+    button.dataset.itemId = itemId;
+    button.style.left = `${point.x}%`;
+    button.style.top = `${point.y}%`;
+    button.textContent = point.icon;
+    button.setAttribute("aria-label", `查看${point.label}`);
+    button.title = point.label;
+    button.addEventListener("click", () => showItem(itemId));
+    hotspots.append(button);
   });
+  tapHint.hidden = !(node.hotspots && node.hotspots.length);
+  objectCount.textContent = `讀過的物件 ${readItems.size}`;
+
   choices.replaceChildren();
-  continueButton.hidden = !node.next;
-
-  if (node.choices) {
-    node.choices.forEach((choice, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "choice";
-      button.innerHTML = `<span class="choice-number">0${index + 1}</span><span class="choice-text"></span>`;
-      button.querySelector(".choice-text").textContent = choice.text;
-      button.addEventListener("click", () => choose(choice.next));
-      choices.append(button);
-    });
-  }
-
-  narrative.style.animation = "none";
-  void narrative.offsetWidth;
-  narrative.style.animation = "";
-  storyCopy.scrollTop = 0;
+  (node.choices || []).forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice";
+    button.innerHTML = `<span class="choice-number">${index + 1}</span><span class="choice-text"></span><span class="choice-arrow" aria-hidden="true">›</span>`;
+    button.querySelector(".choice-text").textContent = choice.text;
+    button.addEventListener("click", () => choose(choice));
+    choices.append(button);
+  });
 }
 
-function choose(next) {
-  current = next;
+function choose(choice) {
+  currentResponse = choice.response || "";
+  currentNode = choice.next;
   render();
-  const firstChoice = choices.querySelector("button");
-  if (firstChoice) firstChoice.focus({ preventScroll: true });
-  else continueButton.focus({ preventScroll: true });
+  document.querySelector(".story-scroll").scrollTop = 0;
 }
 
-function continueStory() {
-  const next = nodes[current].next;
-  if (next) choose(next);
+function showItem(itemId) {
+  openItem = items[itemId];
+  openPage = 0;
+  lastHotspotId = itemId;
+  readItems.add(itemId);
+  render();
+  updateItemDialog();
+  objectDialog.showModal();
+  dialogClose.focus();
 }
 
-continueButton.addEventListener("click", continueStory);
+function updateItemDialog() {
+  const pages = openItem.pages;
+  objectTitle.textContent = openItem.title;
+  objectPage.textContent = pages[openPage];
+  pageCount.textContent = `${openPage + 1} / ${pages.length}`;
+  pageBack.disabled = openPage === 0;
+  pageForward.disabled = openPage === pages.length - 1;
+}
 
-document.addEventListener("keydown", (event) => {
-  if (event.repeat) return;
-  if (event.code === "Space" && event.target.tagName !== "BUTTON") {
-    event.preventDefault();
-    continueStory();
-  }
-  if (/^[1-3]$/.test(event.key) && nodes[current].choices) {
-    const choice = nodes[current].choices[Number(event.key) - 1];
-    if (choice) choose(choice.next);
-  }
+pageBack.addEventListener("click", () => {
+  if (openPage === 0) return;
+  openPage -= 1;
+  updateItemDialog();
+});
+pageForward.addEventListener("click", () => {
+  if (openPage >= openItem.pages.length - 1) return;
+  openPage += 1;
+  updateItemDialog();
+});
+dialogClose.addEventListener("click", () => objectDialog.close());
+objectDialog.addEventListener("close", () => {
+  document.querySelector(`.hotspot[data-item-id="${lastHotspotId}"]`)?.focus();
+});
+objectDialog.addEventListener("click", (event) => {
+  if (event.target === objectDialog) objectDialog.close();
 });
 
-soundButton.addEventListener("click", () => {
-  const enabled = soundButton.getAttribute("aria-pressed") === "true";
-  soundButton.setAttribute("aria-pressed", String(!enabled));
-  soundButton.setAttribute("aria-label", enabled ? "開啟雨聲" : "關閉雨聲");
+document.addEventListener("keydown", (event) => {
+  if (objectDialog.open || event.repeat) return;
+  if (/^[1-3]$/.test(event.key)) {
+    const choice = nodes[currentNode].choices?.[Number(event.key) - 1];
+    if (choice) choose(choice);
+  }
 });
 
 render();
