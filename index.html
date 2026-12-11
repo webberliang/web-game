@@ -3,56 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#191817">
-  <meta name="description" content="一款以家書、日記與等待為核心的臺灣歷史互動故事。">
+  <meta name="theme-color" content="#0e0d0c">
+  <meta name="description" content="以家書、日記與等待為核心的臺灣歷史互動故事。">
   <title>雨落臺南｜家書裡的名字</title>
-  <link rel="stylesheet" href="styles.css?v=20261204-1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M5 9h22v15H5z' fill='%23e9e3d4'/%3E%3Cpath d='M5 9l11 9 11-9' fill='none' stroke='%23a8332a' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;600;900&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261212-1">
 </head>
-<body>
-  <main class="game">
-    <section class="scene" aria-label="故事場景">
-      <div class="scene-art" id="sceneArt" aria-hidden="true"></div>
+<body data-mood="calm">
+  <section class="title-screen" id="titleScreen" aria-labelledby="gameTitle">
+    <div class="title-rain" aria-hidden="true"></div>
+    <div class="title-inner">
+      <p class="title-year">一九五〇　臺南</p>
+      <h1 id="gameTitle"><span>家書</span><span>裡的</span><span>名字</span></h1>
+      <p class="title-sub">淑姿的日記</p>
+      <button class="title-start" id="startButton" type="button">翻開日記</button>
+      <p class="title-note">建議開啟聲音、戴上耳機</p>
+    </div>
+  </section>
+
+  <main class="game" id="game" hidden>
+    <section class="scene" id="sceneBox" aria-label="故事場景">
+      <div class="stage" id="stage">
+        <div class="scene-art" id="sceneArt" aria-hidden="true"></div>
+        <div class="hotspots" id="hotspots" aria-label="可調查的物件"></div>
+      </div>
+      <div class="rain" id="rain" aria-hidden="true"></div>
       <div class="scene-shade" aria-hidden="true"></div>
-      <div class="scene-topline">
-        <span class="game-mark">家書裡的名字</span>
-        <span class="object-count" id="objectCount" aria-live="polite">讀過的物件 0</span>
+      <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+      <div class="date-badge" id="dateBadge" aria-live="polite">
+        <span class="badge-year">1950</span>
+        <span class="badge-date" id="badgeDate">某日</span>
+        <span class="badge-time" id="badgeTime">午後</span>
+        <span class="badge-weather" id="badgeWeather">雨</span>
+      </div>
+      <div class="scene-tools">
+        <button class="tool" id="reviewButton" type="button" aria-label="回顧">回顧</button>
+        <button class="tool" id="letterboxButton" type="button" aria-label="信匣">信匣 <span id="letterCount">0</span></button>
+        <button class="tool" id="soundButton" type="button" aria-pressed="true" aria-label="聲音">聲音・開</button>
       </div>
       <div class="scene-caption" aria-live="polite">
-        <span class="chapter" id="chapter">序章｜雨季</span>
-        <span class="location" id="location">臺南・銀行大廳</span>
+        <span class="chapter" id="chapter"></span>
+        <span class="location" id="location"></span>
       </div>
-      <div class="hotspots" id="hotspots" aria-label="可調查的物件"></div>
       <p class="tap-hint" id="tapHint">點選畫面中的物件查看</p>
+      <button class="mail-notice" id="mailNotice" type="button" hidden>
+        <span class="mail-icon" aria-hidden="true">✉</span>
+        <span><b>收到一封信</b><small id="mailFrom"></small></span>
+      </button>
     </section>
 
-    <section class="story-panel" aria-label="故事與選項">
+    <section class="story-panel" id="storyPanel" aria-label="故事與選項">
+      <div class="page-turn" id="pageTurn" aria-hidden="true"></div>
       <div class="story-scroll" id="storyScroll" aria-live="polite">
-        <p class="narration-label" id="narrationLabel">淑姿的日記</p>
+        <p class="narration-label">淑姿的日記</p>
         <p class="narrative" id="narrative"></p>
+        <p class="gate-hint" id="gateHint" hidden>先拆開剛送到的信，再繼續。</p>
         <div class="choices" id="choices" aria-label="故事選項"></div>
       </div>
       <footer class="story-footer">
-        <p class="controls-hint">點選選項繼續　・　點選場景物件閱讀　・　鍵盤可按 1、2、3</p>
+        <button class="page-nav" id="prevPage" type="button">‹ 上一頁</button>
+        <span class="page-no" id="pageNo">第 1 頁</span>
+        <button class="page-nav" id="nextPage" type="button">下一頁 ›</button>
       </footer>
     </section>
   </main>
 
-  <dialog class="object-dialog" id="objectDialog" aria-labelledby="objectTitle">
-    <div class="dialog-top">
-      <span class="object-kind">留下來的東西</span>
-      <button class="dialog-close" id="dialogClose" type="button" aria-label="關閉物件">×</button>
-    </div>
-    <h2 id="objectTitle"></h2>
-    <div class="object-page" id="objectPage"></div>
-    <div class="dialog-bottom">
-      <span class="page-count" id="pageCount"></span>
-      <div class="page-controls">
-        <button class="page-button" id="pageBack" type="button" aria-label="上一頁">←</button>
-        <button class="page-button" id="pageForward" type="button" aria-label="下一頁">→</button>
+  <dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle">
+    <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
+    <div class="book" id="book">
+      <div class="book-cover" aria-hidden="true"></div>
+      <div class="photo-slot" id="photoSlot" aria-hidden="true"></div>
+      <div class="book-page" id="bookPage">
+        <h2 id="bookTitle"></h2>
+        <div class="book-text" id="bookText"></div>
+        <span class="book-folio" id="bookFolio"></span>
       </div>
+      <div class="flip-leaf" id="flipLeaf" aria-hidden="true"></div>
+    </div>
+    <div class="book-controls">
+      <button class="page-button" id="bookPrev" type="button" aria-label="上一頁">‹</button>
+      <button class="page-button" id="bookNext" type="button" aria-label="下一頁">›</button>
     </div>
   </dialog>
 
-  <script src="script.js?v=20261204-1"></script>
+  <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterHead">
+    <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="letter-paper" id="letterPaper">
+        <p class="letter-head" id="letterHead"></p>
+        <div class="letter-lines" id="letterLines"></div>
+        <label class="free-line" id="freeLine" hidden>
+          <span>還想對他說的話（可以不寫）</span>
+          <textarea id="freeText" rows="2" maxlength="120"></textarea>
+        </label>
+      </div>
+      <div class="env-front"><span class="env-stamp" id="envStamp"></span><span class="env-to" id="envTo"></span></div>
+      <div class="env-flap"></div>
+    </div>
+    <p class="letter-hint" id="letterHint"></p>
+    <div class="letter-actions">
+      <button class="letter-button" id="letterAction" type="button"></button>
+    </div>
+  </dialog>
+
+  <dialog class="piano-dialog" id="pianoDialog" aria-labelledby="pianoTitle">
+    <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
+    <h2 id="pianoTitle">婚禮上的鋼琴</h2>
+    <p class="piano-score" id="pianoScore"></p>
+    <div class="keys" id="keys"></div>
+    <p class="piano-hint">跟著發亮的琴鍵彈完這首曲子。也可以用鍵盤 A S D F G H J K。</p>
+  </dialog>
+
+  <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
+    <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
+    <h2 id="reviewTitle">回顧</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="story" aria-selected="true">劇情</button>
+      <button type="button" role="tab" data-tab="choices" aria-selected="false">選項紀錄</button>
+      <button type="button" role="tab" data-tab="letters" aria-selected="false">信匣</button>
+    </div>
+    <div class="review-body" id="reviewBody"></div>
+  </dialog>
+
+  <section class="ending" id="ending" hidden>
+    <div class="ending-quote" id="endingQuote">
+      <p id="quoteText"></p>
+      <p class="quote-by" id="quoteBy"></p>
+    </div>
+    <div class="credits" id="credits"><div class="credits-roll" id="creditsRoll"></div></div>
+    <div class="ending-actions" id="endingActions" hidden>
+      <button type="button" id="restartButton">重新翻開日記</button>
+      <button type="button" id="endingReview">回顧選項</button>
+    </div>
+    <button class="skip" id="skipCredits" type="button">略過 ›</button>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="audio.js?v=20261212-1"></script>
+  <script src="art.js?v=20261212-1"></script>
+  <script src="story.js?v=20261212-1"></script>
+  <script src="script.js?v=20261212-1"></script>
 </body>
 </html>
