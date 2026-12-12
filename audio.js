@@ -1,12 +1,22 @@
 /*
- * 聲音引擎：全部以 Web Audio 即時合成（原創），不需要任何音檔。
- * 若團隊之後取得授權音檔，可填入 AUDIO_FILES，遊戲會優先使用。
- *   bgm        ：整體背景音樂（會循環播放，取代合成 BGM）
+ * 聲音引擎
+ *   moods      ：依劇情情緒切換的 BGM 音檔（交叉淡入淡出、循環播放）。
+ *                 某個情緒沒有音檔時，自動改用 Web Audio 即時合成的配樂。
  *   broadcast  ：收音機彩蛋與槍決段落的「廣播」，例如國歌、國旗歌錄音
  *                 播放時會自動加上老收音機的失真與降速，營造詭異、諷刺感
+ * 雨聲與各種音效都是即時合成。
  */
 const AUDIO_FILES = {
-  bgm: null,        // 例："audio/bgm.mp3"
+  moods: {
+    calm: "audio/calm.mp3",       // 序章：雨天、婚禮（melancholic melodies）
+    uneasy: "audio/uneasy.mp3",   // 失聯、退信、鳳山（陰鬱な灰色の気配）
+    hope: "audio/hope.mp3",       // 來信、光兒、相片（dreamlike piano and strings）
+    snow: "audio/snow.mp3",       // 聖誕節快到了（snowfall music box）
+    dread: "audio/dread.mp3",     // 敲門、報紙（Red moon）
+    denial: "audio/denial.mp3",   // 綠線：不肯相信（scary music box, untuned）
+    grief: "audio/grief.mp3",     // 遺物、家書、靈堂（残滓念）
+    ending: "audio/ending.mp3"    // 黑幕與片尾名單（微かな光）
+  },
   broadcast: null   // 例："audio/anthem.mp3"
 };
 
@@ -20,7 +30,7 @@ const Sound = (() => {
   let droneNodes = [];
   let timer = null;
   let nextNoteAt = 0;
-  let fileBgm = null;
+  let track = null; // { el, gain, mood }
   let broadcastNodes = [];
 
   // 每種心情：根音、音階、密度、濾波
@@ -31,7 +41,9 @@ const Sound = (() => {
     hope:   { root: 174.61, scale: [0, 2, 4, 7, 9, 12, 14], gap: [2.0, 3.6], cut: 1100, drone: [0, 7] },
     dread:  { root: 110.0,  scale: [0, 1, 6, 7, 11, 12],    gap: [4.0, 7.0], cut: 420,  drone: [0, 1, 6] },
     grief:  { root: 130.81, scale: [0, 3, 5, 7, 8, 12, 15], gap: [3.0, 5.0], cut: 760,  drone: [0, 7] },
-    ending: { root: 164.81, scale: [0, 3, 7, 10, 12, 15, 19], gap: [1.8, 3.0], cut: 1200, drone: [0, 7] }
+    ending: { root: 164.81, scale: [0, 3, 7, 10, 12, 15, 19], gap: [1.8, 3.0], cut: 1200, drone: [0, 7] },
+    snow:   { root: 174.61, scale: [0, 2, 4, 7, 9, 12, 14], gap: [2.0, 3.6], cut: 1100, drone: [0, 7] },
+    denial: { root: 110.0,  scale: [0, 1, 6, 7, 11, 12],    gap: [4.0, 7.0], cut: 420,  drone: [0, 1, 6] }
   };
 
   function init() {
@@ -156,7 +168,7 @@ const Sound = (() => {
 
   function scheduler() {
     const m = MOODS[mood];
-    if (!m || !ctx || fileBgm) return;
+    if (!m || !ctx || track) return;
     if (now() < nextNoteAt - 0.3) return;
     const steps = m.scale;
     const deg = steps[Math.floor(Math.random() * steps.length)];
@@ -169,27 +181,44 @@ const Sound = (() => {
     nextNoteAt = Math.max(now(), nextNoteAt) + m.gap[0] + Math.random() * (m.gap[1] - m.gap[0]);
   }
 
-  async function startFileBgm() {
-    if (!AUDIO_FILES.bgm || fileBgm) return;
-    try {
-      const el = new Audio(AUDIO_FILES.bgm);
-      el.loop = true; el.volume = 0.45;
-      const src = ctx.createMediaElementSource(el); src.connect(music);
-      await el.play();
-      fileBgm = el;
-    } catch (e) { fileBgm = null; }
+  // 音檔 BGM：經過 GainNode（iOS 也能淡入淡出、靜音）
+  function fadeOutTrack(t, sec = 2.5) {
+    if (!t) return;
+    t.gain.gain.cancelScheduledValues(now());
+    t.gain.gain.setTargetAtTime(0, now(), sec / 4);
+    setTimeout(() => { t.el.pause(); t.el.src = ""; }, sec * 1000 + 200);
+  }
+  function playTrack(name) {
+    const src = AUDIO_FILES.moods[name];
+    if (!src) return false;
+    if (track && track.mood === name) return true;
+    const el = new Audio(src);
+    el.loop = true; el.preload = "auto";
+    const gain = ctx.createGain(); gain.gain.value = 0;
+    ctx.createMediaElementSource(el).connect(gain); gain.connect(music);
+    const t = { el, gain, mood: name };
+    el.play().then(() => gain.gain.setTargetAtTime(1.5, now(), 0.8)).catch(() => {
+      if (track === t) { track = null; startSynth(name); }
+    });
+    fadeOutTrack(track);
+    track = t;
+    return true;
+  }
+  function startSynth(next) {
+    const m = MOODS[next];
+    if (!m) return;
+    startDrone(m);
+    nextNoteAt = now() + 1.2;
+    if (!timer) timer = setInterval(scheduler, 250);
   }
 
   function setMood(next) {
     if (!ctx || next === mood) { mood = next; return; }
     mood = next;
     stopDrone();
-    if (AUDIO_FILES.bgm) { startFileBgm(); return; }
-    const m = MOODS[next];
-    if (!m) return;
-    startDrone(m);
-    nextNoteAt = now() + 1.2;
-    if (!timer) timer = setInterval(scheduler, 250);
+    if (playTrack(next)) return;
+    fadeOutTrack(track); track = null;
+    startSynth(next);
   }
 
   /* ---------- 音效 ---------- */
@@ -266,7 +295,7 @@ const Sound = (() => {
   function setEnabled(on) {
     enabled = on;
     if (master) master.gain.setTargetAtTime(on ? 0.9 : 0, now(), 0.1);
-    if (fileBgm) on ? fileBgm.play().catch(() => {}) : fileBgm.pause();
+    if (track) on ? track.el.play().catch(() => {}) : track.el.pause();
   }
 
   return {

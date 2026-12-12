@@ -233,8 +233,8 @@ scene("letter", "臺南・九月來信", () =>
   { writtenLetter: pct(670, 580) }
 );
 scene("archive", "臺南・家中", () =>
-  deskRoom({ figure: woman(770, 760, { pose: "sit", bowed: true, hands: "clasp" }), props: stack(40, -14) + stack(160, -14) + papers(270, -16, 3) }),
-  { letterBundle: pct(640, 560) }
+  deskRoom({ figure: woman(770, 760, { pose: "sit", bowed: true, hands: "clasp" }), props: stack(40, -14) + stack(160, -14) + papers(270, -16, 3) + g(300, -80, `<g transform="rotate(-4)"><image href="images/notebook.gif" x="0" y="0" width="44" height="66" style="filter:grayscale(.3)"/></g>`) }),
+  { letterBundle: pct(640, 560), notebook: pct(865, 540) }
 );
 
 // 3. 客廳禱告
@@ -302,7 +302,7 @@ scene("fengshan", "鳳山・路旁", () =>
 scene("nursery", "臺南・家中臥房", () =>
   room({ wall: "plaster", lamps: [760] }) + windowEl(140, 200, 260, 260, { moon: true }) + calendar(500, 230) +
   bed(920, 520, true) + woman(470, 760, { bowed: true, hands: "clasp" }) + cradle(680) + grade(),
-  { cradle: pct(680, 600) }
+  { cradle: pct(680, 600), household: pct(542, 300) }
 );
 
 // 9. 照相館
@@ -343,7 +343,7 @@ scene("newspaper", "臺南・家中", () =>
   g(380, 720, `<rect x="0" y="-110" width="120" height="110" fill="${C.woodD}"/><path d="M-6 -110h132l-4 -10H-2Z" fill="${C.woodL}"/>`) +
   g(420, 616, `<rect x="0" y="0" width="60" height="40" fill="#cfc6ae" transform="rotate(-8)"/>`) +
   woman(800, 780, { hands: "paper" }) +
-  g(800, 552, `<path d="M-120 -10l240 -10 6 170-252 8Z" fill="#bdb6a1"/><path d="M0 -16v172" stroke="#8b8574" stroke-width="2"/><rect x="-104" y="6" width="94" height="22" fill="#4b4c45"/><text x="60" y="54" text-anchor="middle" font-size="40" fill="#1b1b18" font-family="serif" font-weight="700">槍決</text><path d="M-104 44h90M-104 60h90M-104 76h90M-104 92h90M-104 108h90M-104 124h80M20 80h90M20 96h90M20 112h90M20 128h70" stroke="#6b6759" stroke-width="3"/>`) +
+  g(800, 552, `<path d="M-120 -10l240 -10 6 170-252 8Z" fill="#bdb6a1"/><path d="M0 -16v172" stroke="#8b8574" stroke-width="2"/><image href="images/execution-news.gif" x="-112" y="-12" width="228" height="164" preserveAspectRatio="xMidYMid meet" style="filter:grayscale(.6) contrast(1.1)"/>`) +
   `<circle cx="742" cy="546" r="9" fill="${C.skin}"/><circle cx="858" cy="546" r="9" fill="${C.skin}"/>` +
   grade("#2a0e0c", 0.14),
   { execNews: pct(840, 580), note: pct(450, 610) }
@@ -353,21 +353,23 @@ scene("newspaper", "臺南・家中", () =>
 scene("keepsake", "臺南・家中", () =>
   parlorBase() + table(520, 600) + suitcase(580, 610) +
   g(860, 600, `<rect x="0" y="-12" width="90" height="12" fill="#6b746f"/><rect x="6" y="-24" width="80" height="12" fill="#4a524d"/>`) +
-  bible(1020, 608) + g(1032, 580, `<rect x="-26" y="-34" width="52" height="40" fill="#e3dccb" transform="rotate(10)"/><rect x="-20" y="-28" width="40" height="28" fill="#6f6a5c" transform="rotate(10)"/>`) +
+  bible(1020, 608) + g(1040, 548, `<g transform="rotate(8)"><rect x="-26" y="-34" width="52" height="68" fill="#e3dccb"/><image href="images/wedding-full.jpg" x="-22" y="-30" width="44" height="58" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(.5)"/></g>`) +
+  g(536, 548, `<image href="images/notebook.gif" x="0" y="0" width="40" height="60" style="filter:grayscale(.3)"/>`) +
+  g(866, 548, `<g transform="rotate(-6)"><rect x="-2" y="-2" width="74" height="54" fill="#cfc6ae"/><image href="images/idcard.jpg" x="0" y="0" width="70" height="50" preserveAspectRatio="xMidYMid slice"/></g>`) +
   man(1240, 760, { bowed: true, hands: "hang", glasses: true, hair: "thin" }) + grade(),
-  { weddingPhoto: pct(1030, 560), letterBundle: pct(690, 560) }
+  { weddingPhoto: pct(1050, 505), idcard: pct(890, 540), letterBundle: pct(700, 570), document: pct(700, 465), notebook: pct(556, 520) }
 );
 
 // 14. 靈堂
 scene("altar", "臺南・客廳靈堂", () =>
   room({ wall: "wood", lamps: [800], lampOn: false }) +
   cross(800, 150, 0.8) +
-  g(730, 220, `<rect width="140" height="180" fill="#121614"/><rect x="12" y="12" width="116" height="156" fill="#8f938c"/><path d="M30 168q8-54 40-58t40 58Z" fill="#373c39"/><ellipse cx="70" cy="80" rx="24" ry="30" fill="#565c58"/><path d="M50 74h40" stroke="#2e3230" stroke-width="3"/><path d="M-6 -4l76 44 76-44" fill="none" stroke="#050606" stroke-width="12"/><circle cx="70" cy="34" r="12" fill="#050606"/>`) +
+  g(730, 220, `<rect width="140" height="180" fill="#121614"/><rect x="12" y="12" width="116" height="156" fill="#8f938c"/><image href="images/portrait.jpg" x="12" y="12" width="116" height="156" preserveAspectRatio="xMidYMin slice" style="filter:grayscale(1) contrast(.9) brightness(.85)"/><path d="M-6 -4l76 44 76-44" fill="none" stroke="#050606" stroke-width="12"/><circle cx="70" cy="34" r="12" fill="#050606"/>`) +
   table(560, 480, 470, { cloth: true }) +
   candle(620, 468) + candle(980, 468) + flowers(690, 468) + flowers(910, 468) + fruit(800, 462) +
   cradle(330) + woman(1220, 770, { bowed: true, hands: "clasp", top: "#d8ddd8", skirt: "#101413" }) +
   `<ellipse cx="800" cy="360" rx="520" ry="360" fill="url(#warmG)" opacity=".5"/>` + grade("#0f2a26", 0.16),
-  { altar: pct(800, 300), cradle: pct(330, 580) }
+  { altar: pct(800, 425), cradle: pct(330, 580) }
 );
 
 // 監視者剪影（畫在窗內，窗戶彩蛋）

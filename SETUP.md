@@ -24,7 +24,7 @@ python -m http.server 4173
 4. 選擇部署分支（通常為 `main`）及 `/ (root)`，再按 **Save**。
 5. 在 **Actions** 確認 Pages workflow 完成；部署網址通常為 `https://<OWNER>.github.io/<REPOSITORY>/`。
 
-網站採用根目錄相對資源路徑（`styles.css`、`audio.js`、`art.js`、`story.js`、`script.js`），可部署在 GitHub Pages 專案子路徑，不需要寫死網域或帳號。自訂網域需另外依 GitHub Pages 設定 DNS 與 HTTPS。
+網站採用根目錄相對資源路徑（`styles.css`、`audio.js`、`art.js`、`story.js`、`script.js`、`audio/`、`images/`），部署時請一併保留媒體資料夾。可部署在 GitHub Pages 專案子路徑，不需要寫死網域或帳號。自訂網域需另外依 GitHub Pages 設定 DNS 與 HTTPS。
 
 ## 更新靜態資源快取
 

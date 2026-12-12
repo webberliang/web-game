@@ -1,13 +1,13 @@
 /* 遊戲引擎：場景、選項、上下頁、回顧、寫信讀信、翻書、鋼琴、結尾。劇本在 story.js。 */
 
-const ICONS = { piano: "♬", radio: "◉", poster: "▮", letter19: "✉", arrestNews: "▤", returned: "✉", burned: "♨", satchel: "▣", bible: "✚", writtenLetter: "✉", cradle: "✦", photo: "▣", execNews: "▤", note: "✎", weddingPhoto: "▣", altar: "▣", letterBundle: "✉" };
-const SHORT = { piano: "鋼琴", radio: "收音機", poster: "", letter19: "第十九封信", arrestNews: "舊報紙", returned: "被退回的信", burned: "燒掉的信", satchel: "小皮包", bible: "聖經", writtenLetter: "寫好的信", cradle: "搖籃裡的光兒", photo: "光兒的相片", execNews: "槍決報紙", note: "字條", weddingPhoto: "結婚照", altar: "靈堂照", letterBundle: "家書" };
+const ICONS = { idcard: "▣", notebook: "▤", household: "▤", document: "▤", piano: "♬", radio: "◉", poster: "▮", letter19: "✉", arrestNews: "▤", returned: "✉", burned: "♨", satchel: "▣", bible: "✚", writtenLetter: "✉", cradle: "✦", photo: "▣", execNews: "▤", note: "✎", weddingPhoto: "▣", altar: "▣", letterBundle: "✉" };
+const SHORT = { idcard: "身分證", notebook: "筆記本", household: "戶口名簿", document: "公文", piano: "鋼琴", radio: "收音機", poster: "", letter19: "第十九封信", arrestNews: "舊報紙", returned: "被退回的信", burned: "燒掉的信", satchel: "小皮包", bible: "聖經", writtenLetter: "寫好的信", cradle: "搖籃裡的光兒", photo: "光兒的相片", execNews: "槍決報紙", note: "字條", weddingPhoto: "結婚照", altar: "靈堂照", letterBundle: "家書" };
 
 const $ = (s) => document.querySelector(s);
 const el = {
   title: $("#titleScreen"), game: $("#game"), sceneBox: $("#sceneBox"), stage: $("#stage"), art: $("#sceneArt"), hotspots: $("#hotspots"),
   rain: $("#rain"), fx: $("#fxLayer"), badgeDate: $("#badgeDate"), badgeTime: $("#badgeTime"), badgeWeather: $("#badgeWeather"),
-  chapter: $("#chapter"), location: $("#location"), tapHint: $("#tapHint"), mail: $("#mailNotice"), mailFrom: $("#mailFrom"),
+  chapter: $("#chapter"), location: $("#location"), tapHint: $("#tapHint"), mail: $("#mailNotice"), mailFrom: $("#mailFrom"), mailTitle: $("#mailTitle"),
   narrative: $("#narrative"), choices: $("#choices"), gate: $("#gateHint"), scroll: $("#storyScroll"), pageTurn: $("#pageTurn"),
   prev: $("#prevPage"), next: $("#nextPage"), pageNo: $("#pageNo"), letterCount: $("#letterCount"), sound: $("#soundButton"),
   toast: $("#toast")
@@ -37,15 +37,22 @@ function addEgg(id, text) {
 }
 
 /* ---------- 場景佈局：舞台維持 10:7，並隨劇情把鏡頭移向重點物件 ---------- */
+// 直式手機：整張圖放在上下兩條資訊帶之間；其他螢幕：最多只裁掉左右 12%，其餘留黑邊。
+const PORTRAIT = window.matchMedia("(max-width: 759px) and (orientation: portrait)");
+const MAX_CROP = () => (window.innerWidth >= 760 && window.innerHeight >= 600 ? 0.22 : 0.12);
 function layoutStage(focusX = 50) {
   const W = el.sceneBox.clientWidth, H = el.sceneBox.clientHeight;
-  const s = Math.max(W / ART_W, H / ART_H);
+  const portrait = PORTRAIT.matches;
+  const top = portrait ? 62 : 0, bottom = portrait ? 50 : 0;
+  const h = H - top - bottom;
+  const s = Math.min(Math.max(W / ART_W, h / ART_H), W / (ART_W * (1 - MAX_CROP())));
   const sw = ART_W * s, sh = ART_H * s;
   const offX = Math.min(Math.max(focusX / 100 * sw - W / 2, 0), sw - W);
   el.stage.style.width = `${sw}px`;
   el.stage.style.height = `${sh}px`;
-  el.stage.style.transform = `translate(${-offX}px, ${(H - sh) / 2}px)`;
+  el.stage.style.transform = `translate(${-offX}px, ${top + (h - sh) / 2}px)`;
 }
+PORTRAIT.addEventListener?.("change", () => layoutStage(lastFocus));
 let lastFocus = 50;
 window.addEventListener("resize", () => layoutStage(lastFocus));
 
@@ -58,8 +65,7 @@ function render({ sceneChanged = true } = {}) {
   el.chapter.textContent = node.chapter;
   el.location.textContent = node.label || scene.label;
   const [d, t, w] = node.badge || ["", "", ""];
-  el.badgeDate.textContent = d; el.badgeTime.textContent = t; el.badgeWeather.textContent = w;
-  el.badgeTime.hidden = !t;
+  el.badgeDate.textContent = d; el.badgeTime.textContent = `${weekday(d)}・${t}`; el.badgeWeather.textContent = w;
   el.narrative.textContent = node.text;
   el.narrative.classList.remove("text-in"); void el.narrative.offsetWidth; el.narrative.classList.add("text-in");
   el.rain.style.opacity = node.rain || 0;
@@ -74,14 +80,14 @@ function render({ sceneChanged = true } = {}) {
   // 物件標籤
   el.hotspots.replaceChildren();
   const xs = [];
-  (node.hotspots || []).forEach((id) => {
+  (val(node.hotspots) || []).forEach((id) => {
     const p = (SCENE_POS[node.scene] || {})[id];
     if (!p) return;
     xs.push(p[0]);
     const b = document.createElement("button");
     b.type = "button";
     const secret = id === "poster";
-    b.className = `hotspot${secret ? " hotspot-secret" : ""}${S.eggs.includes(id) || readSet.has(id) ? " hotspot-seen" : ""}`;
+    b.className = `hotspot${secret ? " hotspot-secret" : ""}${S.eggs.includes(id) || seen.includes(id) ? " hotspot-seen" : ""}`;
     b.style.left = `${p[0]}%`; b.style.top = `${p[1]}%`;
     b.innerHTML = `<span class="hotspot-icon" aria-hidden="true"></span><span class="hotspot-label"></span>`;
     b.querySelector(".hotspot-icon").textContent = ICONS[id] || "◆";
@@ -106,10 +112,12 @@ function render({ sceneChanged = true } = {}) {
   layoutStage(lastFocus);
 
   // 信件通知：讀完才能繼續
-  const waiting = node.letterIn && !S.letters.includes(node.letterIn);
+  const pending = pendingLetters(node);
+  const waiting = pending.length > 0;
   el.mail.hidden = !waiting;
   if (waiting) {
-    el.mailFrom.textContent = `寄自 ${LETTERS[node.letterIn].postmark}`;
+    el.mailTitle.textContent = pending.length > 1 ? `還有 ${pending.length} 封信` : "收到一封信";
+    el.mailFrom.textContent = node.letterFrom || (LETTERS[pending[0]].postmark || "").replace("\n", " ");
     el.mail.classList.remove("in"); void el.mail.offsetWidth; el.mail.classList.add("in");
   }
   el.gate.hidden = !waiting;
@@ -121,6 +129,7 @@ function render({ sceneChanged = true } = {}) {
     b.type = "button"; b.className = "choice"; b.disabled = waiting;
     b.innerHTML = `<span class="choice-number">${i + 1}</span><span class="choice-text"></span><span class="choice-arrow" aria-hidden="true">›</span>`;
     b.querySelector(".choice-text").textContent = c.text;
+    if (c.route) b.insertAdjacentHTML("beforeend", `<span class="choice-route" title="這個選擇會影響故事走向">◆ 影響走向</span>`);
     b.addEventListener("click", () => choose(c));
     el.choices.append(b);
   });
@@ -132,12 +141,23 @@ function render({ sceneChanged = true } = {}) {
   el.scroll.scrollTop = 0;
 }
 
-const readSet = new Set();
+const seen = []; // 查看過的物件（不隨上一頁倒回）
+
+// 1950 年的星期
+function weekday(md) {
+  const m = /^(\d+)\/(\d+)$/.exec(md || "");
+  return m ? `週${"日一二三四五六"[new Date(1950, m[1] - 1, m[2]).getDay()]}` : "";
+}
+const val = (v) => (typeof v === "function" ? v(S) : v);
+function pendingLetters(node) {
+  const v = val(node.letterIn);
+  return (Array.isArray(v) ? v : v ? [v] : []).filter((id) => !S.letters.includes(id));
+}
 
 function routeOf() {
   const f = S.flags;
   if (!f.p7) return "";
-  if (f.p5 === "a" && f.p7 === "a") return "red";
+  if (!(f.p5 === "b" && f.p7 === "b")) return "red";
   if (S.node === "n19o" || S.node === "n20o") return "orange";
   if (S.node === "n19g" || S.node === "n20g") return "green";
   return "blue";
@@ -242,12 +262,11 @@ function peekWindow(win) {
 /* ---------- 物件 ---------- */
 function showItem(id) {
   const item = ITEMS[id];
-  readSet.add(id);
+  if (!item.special && !seen.includes(id)) seen.push(id);
   document.querySelector(`.hotspot[aria-label="查看${item.title}"]`)?.classList.add("hotspot-seen");
   if (item.special === "piano") return openPiano();
   if (item.special === "radio") { Sound.broadcast(12); addEgg("radio", "收音機裡，雜訊之間傳來莊嚴的樂聲，卻走了調。"); return; }
   if (item.special === "poster") { addEgg("poster", "「保密防諜，人人有責。」那幾年，這句話貼滿了每一個街角。"); return; }
-  if (item.special === "letterbox") return openReview("letters");
   if (item.letter) return openLetter(item.letter, "view", item.title);
   openBook(item);
 }
@@ -263,9 +282,12 @@ function openBook(item) {
   const b = $("#book"); b.classList.remove("opening"); void b.offsetWidth; b.classList.add("opening");
   bookDialog.showModal();
   Sound.play("page");
-  if (item.photo) {
-    const inner = item.image ? `<img src="${item.image}" alt="">` : PHOTOS[item.photo];
-    slot.innerHTML = `<div class="photo">${inner}</div>`;
+  // 史料圖片優先；沒有的話用插畫
+  const photos = item.images?.length
+    ? item.images.map((src) => `<img src="${src}" alt="${item.title}（史料圖片）"><span class="photo-cap">史料</span>`)
+    : item.photo ? [PHOTOS[item.photo]] : [];
+  if (photos.length) {
+    slot.innerHTML = photos.map((inner, i) => `<button type="button" class="photo" style="--i:${i}" aria-label="放大照片">${inner}</button>`).join("");
     setTimeout(() => { slot.classList.add("out"); Sound.play("envelope"); }, 750);
   }
 }
@@ -285,7 +307,16 @@ function flipBook(dir) {
   Sound.play("page");
   setTimeout(() => { book.page = n; drawBookPage(); }, 260);
 }
-$("#photoSlot").addEventListener("click", (e) => e.currentTarget.classList.toggle("tucked"));
+$("#photoSlot").addEventListener("click", (e) => {
+  const ph = e.target.closest(".photo");
+  if (!ph) return;
+  const zoom = $("#zoomBox");
+  zoom.innerHTML = ph.innerHTML;
+  zoom.hidden = false;
+  Sound.play("page");
+});
+$("#zoomBox").addEventListener("click", (e) => { e.currentTarget.hidden = true; });
+bookDialog.addEventListener("close", () => { $("#zoomBox").hidden = true; });
 $("#bookPrev").addEventListener("click", () => flipBook(-1));
 $("#bookNext").addEventListener("click", () => flipBook(1));
 
@@ -362,7 +393,7 @@ function letterStep() {
       return;
     }
     // 封信
-    if (data.freeLine) S.finalNote = $("#freeText").value.trim();
+    if (L.id === "final") S.finalNote = $("#freeText").value.trim();
     L.done = true;
     env.classList.add("sealing");
     Sound.play("envelope");
@@ -390,7 +421,7 @@ letterDialog.addEventListener("close", () => {
 el.mail.addEventListener("click", () => {
   const node = NODES[S.node];
   el.mail.hidden = true;
-  openLetter(node.letterIn, "read");
+  openLetter(pendingLetters(node)[0], "read");
 });
 
 /* ---------- 鋼琴 ---------- */
@@ -487,6 +518,19 @@ function setTab(tab) {
       ol.append(li);
     });
     body.append(ol);
+  } else if (tab === "items") {
+    if (!seen.length) { body.innerHTML = `<p class="empty">還沒有查看過任何物件。點選畫面中的標籤就能查看。</p>`; return; }
+    const grid = document.createElement("div"); grid.className = "item-grid";
+    seen.forEach((iid) => {
+      const it = ITEMS[iid];
+      const b = document.createElement("button"); b.type = "button"; b.className = "item-chip";
+      const thumb = it.images?.length ? `<img src="${it.images[0]}" alt="">` : `<span class="item-icon">${ICONS[iid] || "◆"}</span>`;
+      b.innerHTML = `${thumb}<span class="item-name"></span>${it.images?.length ? `<span class="item-tag">史料</span>` : ""}`;
+      b.querySelector(".item-name").textContent = it.title;
+      b.addEventListener("click", () => { reviewDialog.close(); showItem(iid); });
+      grid.append(b);
+    });
+    body.append(grid);
   } else {
     if (!S.letters.length) { body.innerHTML = `<p class="empty">信匣還是空的。</p>`; return; }
     S.letters.forEach((lid) => {
@@ -562,7 +606,7 @@ function finishCredits() {
 $("#skipCredits").addEventListener("click", finishCredits);
 $("#restartButton").addEventListener("click", () => {
   endingEl.hidden = true;
-  S = fresh(); past = []; future = []; readSet.clear();
+  S = fresh(); past = []; future = []; seen.length = 0;
   render();
 });
 $("#endingReview").addEventListener("click", () => openReview("choices"));

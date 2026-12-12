@@ -1,7 +1,7 @@
 /*
  * 劇本資料（依 1205 討論稿：各頁文本、選項、物件）
  * 路線：
- *   5、7 兩題都選 (a) → 紅色劇情；否則 → 藍色劇情
+ *   5、7 兩題都選 (b)「四處找人打聽」→ 藍色劇情（消息被攪亂、信寄不到）；否則 → 紅色劇情
  *   藍色劇情中 10、11、16 三題都選 (x) → 橘色劇情；否則 → 綠色劇情
  */
 
@@ -11,7 +11,9 @@ const CREDITS = [
   { role: "文本整理", names: ["日記遊戲小組"] },
   { role: "美術・場景", names: ["日記遊戲小組"] },
   { role: "程式", names: ["日記遊戲小組"] },
-  { role: "音樂・音效", names: ["Web Audio 即時合成（原創）"] },
+  { role: "音樂", names: ["〈陰鬱な灰色の気配〉〈微かな光〉　蒲鉾さちこ", "〈Red moon〉　芦辺丙太郎", "〈残滓念〉", "melancholic melodies／dreamlike piano and strings／snowfall music box／scary music box（免費音樂素材）"] },
+  { role: "音效", names: ["Web Audio 即時合成（原創）"] },
+  { role: "史料圖片", names: ["葉盛吉相關史料（製作小組蒐集）"] },
   { role: "家書", names: ["阿貴（葉盛吉）獄中家書"] },
   { role: "引文", names: ["政治受難者　崔小萍"] },
   { role: "特別感謝", names: ["12 月 5 日討論的所有回饋"] }
@@ -27,7 +29,7 @@ const ENDINGS = {
 const LETTERS = {
   "0919": {
     title: "九月十九日",
-    from: "淑姿", to: "阿貴", dir: "out",
+    from: "淑子", to: "阿貴", dir: "out",
     lines: [
       "阿貴：",
       "感謝上帝。",
@@ -35,7 +37,7 @@ const LETTERS = {
       "願你在那裡，也與我們同一條心。",
       "願上帝照顧你，使你身體健康。",
       "你在那裡也要祈禱，盼望上帝憐憫，讓你早早得到釋放。",
-      "我真想去臺北見你，只是再沒幾天就要生產了，不能如願。",
+      "我真想去台北見你，只是再沒幾天就要生產了，不能如願。",
       "家中大小都平安，請不要掛念。",
       "盼望你保重身體。",
       "九月十九日"
@@ -43,7 +45,7 @@ const LETTERS = {
   },
   "0920": {
     title: "九月二十日",
-    from: "阿貴", to: "淑姿", dir: "in", postmark: "臺灣省保安司令部",
+    from: "阿貴", to: "淑子", dir: "in", postmark: "臺灣省保安司令部",
     lines: [
       "致吾妻：",
       "與妳在一起的時間只有短短不到半年，在彼此尚未充分認識之下就分隔兩地，實在苦不堪言，也對妳感到虧欠。",
@@ -104,10 +106,22 @@ const LETTERS = {
       "父　書"
     ]
   },
+  photoNote: {
+    title: "附上相片的信",
+    from: "淑子", to: "阿貴", dir: "out", freeLine: true,
+    lines: [
+      "阿貴：",
+      "這是光兒的相片。拍照的時候他哭了，洗出來卻像在笑。",
+      "母親說，他的眉毛像你。",
+      "我不知道這封信會寄到哪裡，還是照樣寫了。",
+      "等你回來，再親手抱抱他。",
+      "淑子"
+    ]
+  },
   // 討論稿只寫了「[最後]」，內容尚未定稿。以下為暫定草稿，可直接替換。
   final: {
     title: "最後一封信",
-    from: "淑姿", to: "阿貴", dir: "out", freeLine: true,
+    from: "淑子", to: "阿貴", dir: "out", freeLine: true,
     lines: [
       "阿貴：",
       "今天，父親在客廳替你布置了靈堂。",
@@ -116,7 +130,7 @@ const LETTERS = {
       "你說，要以信仰作為明燈，走過漫長的人生。我會試著這樣走下去。",
       "你寫給光兒的話，等他懂事了，我會一句一句讀給他聽。",
       "願你在主的懷裡安息。",
-      "淑姿"
+      "淑子"
     ]
   }
 };
@@ -136,6 +150,7 @@ const ITEMS = {
   },
   arrestNews: {
     title: "前陣子學生被帶走的新聞報紙",
+    images: ["images/arrest-news.jpg"],
     pages: [
       "報上只用短短幾行帶過：某校學生、某地教員，因「涉嫌叛亂」被帶走偵訊。",
       "沒有寫名字的人，比寫了名字的更多。大家讀完，都沒有說話。"
@@ -188,6 +203,7 @@ const ITEMS = {
   photo: {
     title: "光兒的相片",
     photo: "baby",
+    images: ["images/baby.gif"],
     pages: [
       "相片裡的光兒還很小，襁褓邊露出一隻手。拍照時他哭了，照片裡卻像正要開口說話。",
       "我在相片背面寫下他的名字和日期，小心地夾進信封。"
@@ -195,6 +211,7 @@ const ITEMS = {
   },
   execNews: {
     title: "槍決報紙",
+    images: ["images/execution-news.gif"],
     pages: [
       "報紙皺巴巴的，摺線間沾著深色的油墨。",
       "密密麻麻的名字排成一欄，每一個名字後面，都接著同樣兩個字。",
@@ -212,6 +229,7 @@ const ITEMS = {
   weddingPhoto: {
     title: "聖經裡的結婚照",
     photo: "wedding",
+    images: ["images/testament.gif", "images/wedding-full.jpg"],
     pages: [
       "父親帶回的聖經，書頁很厚。翻開來，有一張相片滑了出來。",
       "是我們的結婚照。照片上的兩個人站得有些拘謹。",
@@ -221,158 +239,202 @@ const ITEMS = {
   altar: {
     title: "葉盛吉靈堂照",
     photo: "altar",
-    image: null, // 若團隊取得授權照片，可填入路徑，例如 "images/altar.jpg"
+    images: ["images/altar-photo.gif", "images/portrait.jpg"],
     pages: [
       "客廳的靈堂，白布、鮮花、水果和兩支蠟燭。",
-      "相框上繫著黑色的布結。照片裡的他還是很年輕。"
+      "相框上繫著黑色的布結。照片裡的他還是很年輕，胸前別著寫了名字的布條。"
     ]
   },
-  letterBundle: { title: "阿貴的家書", special: "letterbox" }
+  letterBundle: {
+    title: "阿貴的家書",
+    images: ["images/manuscript.gif", "images/letter2.jpg"],
+    pages: [
+      "一疊薄薄的信紙，字寫得又小又密，像是怕紙不夠用。",
+      "有些地方被墨水暈開了，有些字被劃掉重寫。",
+      "我把它們一封一封攤平，依日期排好。（所有讀過的信，都收在右上角的「信匣」裡。）"
+    ]
+  },
+  idcard: {
+    title: "阿貴的身分證",
+    images: ["images/idcard.jpg"],
+    pages: [
+      "遺物裡有一張摺得整整齊齊的證件。",
+      "照片上的他看著前方，表情很平靜。一格一格的欄位裡，寫著他的姓名、籍貫和住址。",
+      "這張紙證明他是誰，卻沒有辦法讓他回家。"
+    ]
+  },
+  notebook: {
+    title: "阿貴的筆記本",
+    images: ["images/notebook.gif"],
+    pages: [
+      "一本封面寫著 NOTE BOOK 的筆記本，日期是一九五〇年一月二十二日。",
+      "裡面密密地記著研究和讀書的心得，還有他自己的事。",
+      "他留下的自述，我一頁都捨不得跳過。"
+    ]
+  },
+  household: {
+    title: "戶口名簿",
+    images: ["images/household.jpg"],
+    pages: [
+      "光兒出生以後，父親去區公所替他報了戶口。",
+      "名簿上，戶長、妻、長男，一格一格寫得清清楚楚。",
+      "只有阿貴那一欄，我看了很久。"
+    ]
+  },
+  document: {
+    title: "蓋著紅色大印的公文",
+    images: ["images/document.gif"],
+    pages: [
+      "父親從臺北帶回來的紙張裡，有一張公文。",
+      "上面蓋著一枚很大的紅色官印，字句冷冰冰的，一行一行，沒有一個字是寫給我們的。"
+    ]
+  }
 };
 
 /* ---------- 劇情節點 ----------
- * badge：仿《女神異聞錄5》的日期牌（日期／時段／天氣）
+ * badge：仿《女神異聞錄5》的日期牌 [日期, 時段, 天氣]，星期由程式依 1950 年曆自動計算
+ *        （信件日期與 11/29 槍決為史實；其餘日期為劇情設定）
  * mood：配樂情緒；rain：雨聲強度；fx：進場效果
  * letterIn：進場時收到信件通知，讀完才能選擇
  * choice.fx：選了之後的過場效果；choice.set：記錄路線旗標
  */
 const NODES = {
   n1: {
-    chapter: "序章｜雨", scene: "bank", badge: ["某日", "午後", "雨"], mood: "calm", rain: 1,
+    chapter: "序章｜雨", scene: "bank", badge: ["6/5", "午後", "雨"], mood: "calm", rain: 1,
     text: "臺南的雨下了一整天。銀行大廳裡，同事林先生辦婚禮，請我彈琴。我頭痛得厲害，還是把曲子彈完。掌聲停下來時，我忽然想起阿貴的信已經好久沒到了。",
     hotspots: ["piano"],
     choices: [{ text: "回家寫信", next: "n2" }]
   },
   n2: {
-    chapter: "第一章｜第十九封信", scene: "desk", badge: ["同日", "夜", "雨"], mood: "calm", rain: 0.7,
+    chapter: "第一章｜第十九封信", scene: "desk", badge: ["6/5", "夜", "雨"], mood: "calm", rain: 0.7,
     text: "晚飯後，我坐到熟悉的桌前。日常瑣事一件件寫下來，寫到最後，才發現信封已經快塞不下了。明早寄出，快的話，後天就會到潮州。",
     hotspots: ["letter19"],
     choices: [{ text: "把信封好，明早交給郵差", next: "n3", fx: "envelope" }]
   },
   n3: {
-    chapter: "第一章｜沒有回信", scene: "bank", badge: ["隔日", "白天", "雨"], mood: "calm", rain: 0.6,
+    chapter: "第一章｜沒有回信", scene: "bank", badge: ["6/6", "白天", "雨"], mood: "calm", rain: 0.6,
     text: "隔天照常上班，我卻總是留意著收發室的動靜。一天過去，沒有回信，也沒有從潮州打來的長途電話，一整天都心神不寧。",
     hotspots: ["radio", "poster"],
     choices: [{ text: "安慰自己只是大雨讓郵差送信慢了", next: "n4" }]
   },
   n4: {
-    chapter: "第一章｜家庭禱告會", scene: "prayer", badge: ["星期三", "夜", "陰"], mood: "uneasy", rain: 0.2,
+    chapter: "第一章｜家庭禱告會", scene: "prayer", badge: ["6/7", "夜", "陰"], mood: "uneasy", rain: 0.2,
     text: "到了星期三，失聯已是第二天。白天我在銀行裡坐立難安，晚上下班回家後，我在家庭禱告會上提出我的擔憂。大家想起這幾天在報紙上登過，各地都有學生和知識分子被帶走的消息。",
     hotspots: ["arrestNews"],
     choices: [{ text: "閉上眼和家人們一起禱告", next: "n5", fx: "blink" }]
   },
   n5: {
-    chapter: "第一章｜原封退回", scene: "arcade", label: "臺南・銀行門口", badge: ["星期四", "午休", "陰"], mood: "uneasy", rain: 0,
+    chapter: "第一章｜原封退回", scene: "arcade", label: "臺南・銀行門口", badge: ["6/8", "午休", "陰"], mood: "uneasy", rain: 0,
     text: "隔天午休時，工友說潮州瘧疾研究所的吳先生來找我。他神情凝重，把前幾天寄出的那封信交還給我，信封沒有拆開過，只多了一個印章在上面。我心裡頓時有一些不好的預感。",
     hotspots: ["returned"],
     choices: [
-      { text: "趕快跑回家", next: "n6a", set: { p5: "a" } },
-      { text: "懇切請求吳先生幫忙", next: "n6b", set: { p5: "b" } }
+      { text: "趕快跑回家", next: "n6a", set: { p5: "a" }, route: true },
+      { text: "懇切請求吳先生幫忙", next: "n6b", set: { p5: "b" }, route: true }
     ]
   },
   n6a: {
-    chapter: "第一章｜燒信", scene: "parlor", label: "臺南・家中", badge: ["星期四", "午後", "陰"], mood: "uneasy",
+    chapter: "第一章｜燒信", scene: "parlor", label: "臺南・家中", badge: ["6/8", "傍晚", "陰"], mood: "uneasy",
     text: "回到家後，爸爸說吳先生已先去找過他，告訴他有警察去研究所要把阿貴帶走。阿貴叫吳先生趕快來通知我們，說應該是誤會，他不會有事的。只是為了以防萬一，要先把我們往來的信件燒掉。",
     hotspots: ["burned"],
     choices: [{ text: "安慰爸爸，並把信燒掉", next: "n7", fx: "burn" }]
   },
   n6b: {
-    chapter: "第一章｜燒信", scene: "arcade", label: "臺南・銀行門口", badge: ["星期四", "午休", "陰"], mood: "uneasy",
+    chapter: "第一章｜燒信", scene: "arcade", label: "臺南・銀行門口", badge: ["6/8", "午休", "陰"], mood: "uneasy",
     text: "吳先生說有警察去研究所要把阿貴帶走，但阿貴叫吳先生趕快先來通知我們，所以不知道後來阿貴怎麼樣了，只說應該是誤會，要我放心。只是為了以防萬一，要先把我們往來的信件燒掉。",
     hotspots: ["burned"],
     choices: [{ text: "向吳先生道謝，並再次請求他幫助阿貴", next: "n7", fx: "burn" }]
   },
   n7: {
-    chapter: "第一章｜小皮包", scene: "visit", label: "臺南・家中", badge: ["週六", "下午", "陰"], mood: "uneasy",
+    chapter: "第一章｜小皮包", scene: "visit", label: "臺南・家中", badge: ["6/10", "下午", "陰"], mood: "uneasy",
     text: "週六，過度的擔憂讓我身體很不舒服，所以我在家裡休息。下午，瘧疾研究所的謝先生特地來訪，並交還阿貴在研究所裡留下的小皮包給我，我跟他一起仔細觀察小皮包和裡面的東西，雖然裡面只有幾張收據和幾支鉛筆而已。",
     hotspots: ["satchel"],
     choices: [
-      { text: "拿盒子將皮包收藏起來", next: "n8a", set: { p7: "a" } },
-      { text: "請求謝先生告訴我阿貴出事那天更多的細節", next: "n8b", set: { p7: "b" } }
+      { text: "拿盒子將皮包收藏起來", next: "n8a", set: { p7: "a" }, route: true },
+      { text: "請求謝先生告訴我阿貴出事那天更多的細節", next: "n8b", set: { p7: "b" }, route: true }
     ]
   },
   n8a: {
-    chapter: "第一章｜小皮包", scene: "visit", label: "臺南・家中", badge: ["週六", "夜", "陰"], mood: "uneasy",
+    chapter: "第一章｜小皮包", scene: "visit", label: "臺南・家中", badge: ["6/10", "夜", "陰"], mood: "uneasy",
     text: "看了許久，還是無法得知阿貴的去向，向謝先生道謝後，就拿了一個精緻的小鐵盒將皮包收起來。",
     hotspots: ["satchel"],
     choices: [{ text: "帶著惶惶不安的心睡去", next: "n9", fx: "sleep" }]
   },
   n8b: {
-    chapter: "第一章｜小皮包", scene: "visit", label: "臺南・家中", badge: ["週六", "夜", "陰"], mood: "uneasy",
+    chapter: "第一章｜小皮包", scene: "visit", label: "臺南・家中", badge: ["6/10", "夜", "陰"], mood: "uneasy",
     text: "謝先生告訴我那天警察將研究所中好幾個人帶走，在一陣混亂中他被趕到倉庫裡，回去後就發現阿貴不見了，只留下這個小皮包，和幾本實驗記錄。",
     hotspots: ["satchel"],
     choices: [{ text: "帶著惶惶不安的心睡去", next: "n9", fx: "sleep" }]
   },
   n9: {
-    chapter: "第一章｜鳳山", scene: "fengshan", badge: ["隔日", "清晨", "陰"], mood: "uneasy",
+    chapter: "第一章｜鳳山", scene: "fengshan", badge: ["6/11", "清晨", "陰"], mood: "uneasy",
     text: "隔日，父親也受不了連日的失眠與不確定，帶著一本聖經動身前往鳳山。透過教友和衛生局的人幫忙，他得到一個重要的消息：那天瘧疾研究所被逮捕的那些人，已經被押往臺北看守所了。",
     hotspots: ["bible"],
-    choices: [{ text: "無奈回家", next: (s) => (s.flags.p5 === "a" && s.flags.p7 === "a" ? "n10r" : "n10b") }]
+    choices: [{ text: "無奈回家", next: (s) => (s.flags.p5 === "b" && s.flags.p7 === "b" ? "n10b" : "n10r") }]
   },
 
   /* ---------- 紅色劇情 ---------- */
   n10r: {
-    chapter: "第二章｜每週三的禱告", scene: "prayer", badge: ["每週三", "夜", "陰"], mood: "uneasy", route: "red",
+    chapter: "第二章｜每週三的禱告", scene: "prayer", badge: ["6/14", "夜", "陰"], mood: "uneasy", route: "red",
     text: "我趕緊寫信給住在臺北的妹妹，請她幫忙打聽。然而，除了確定阿貴被關在臺北看守所外，沒有任何消息。從這天起，每逢星期三的家庭禱告，我們都會專為阿貴祈禱祝福。",
     hotspots: [],
     choices: [{ text: "只能焦急等待音訊", next: "n11r" }]
   },
   n11r: {
-    chapter: "第二章｜九月十六日", scene: "letter", badge: ["9/16", "週六・下午", "晴"], mood: "hope",
+    chapter: "第二章｜九月十六日", scene: "letter", badge: ["9/16", "下午", "晴"], mood: "hope",
     text: "九月十六日下午，終於收到阿貴的第一封信。全家懸著的心稍稍放下，我也有好多話想告訴他。那麼，就寫信吧。挑些讓他安心的話寫。",
     hotspots: [],
     choices: [{ text: "寫一封信", next: "n12r", write: "0919" }]
   },
   n12r: {
-    chapter: "第二章｜光兒", scene: "nursery", badge: ["9/20", "週三", "晴"], mood: "hope", letterIn: "0920",
+    chapter: "第二章｜光兒", scene: "nursery", badge: ["9/28", "午後", "晴"], mood: "hope", letterIn: "0920",
     text: "日子一天天的過去。我們的光兒出生了。他特別愛哭，也特別惹人疼。我常常看得出了神，可憐的孩子，到現在都還沒見過父親。",
-    hotspots: ["cradle"],
+    hotspots: ["cradle", "household"],
     choices: [{ text: "好好照顧光兒，並期待著下一封來信", next: "n13r" }]
   },
   n13r: {
-    chapter: "第二章｜相片", scene: "photograph", badge: ["10/14", "週六", "晴"], mood: "hope", letterIn: "1014",
+    chapter: "第二章｜相片", scene: "photograph", badge: ["10/20", "午後", "晴"], mood: "hope", letterIn: "1014",
     text: "光兒又長大了些，咿咿呀呀的，像是有好多話要說。他爸爸還聽不見這些聲音，至少，讓他看看孩子的模樣吧。",
     hotspots: ["photo"],
     choices: [{ text: "把光兒的相片寄過去。", next: "n14r", fx: "envelope" }]
   },
   n14r: {
-    chapter: "第二章｜聖誕節快到了", scene: "winter", badge: ["11/12", "週日", "寒"], mood: "hope", letterIn: "1112",
+    chapter: "第二章｜聖誕節快到了", scene: "winter", badge: ["11/15", "夜", "寒"], mood: "snow", letterIn: "1112",
     text: "前陣子，他在信中提到光兒的聖誕禮物，我這才想起，聖誕節快到了。這個神聖而溫馨的節日，真希望能全家團聚，我相信會有這一天的。上次送去的衣服，不知道他收到了沒有，夠不夠暖。",
     hotspots: [],
     choices: [{ text: "認真思考著聖誕禮物的事", next: "n15r" }]
   },
   n15r: {
-    chapter: "第三章｜敲門聲", scene: "frontdoorFriend", badge: ["11/30", "週四・午後", "寒"], mood: "dread", fx: "knock",
+    chapter: "第三章｜敲門聲", scene: "frontdoorFriend", badge: ["11/30", "午後", "寒"], mood: "dread", fx: "knock",
     text: "今早的天氣冷得讓人發抖，這幾天心裡總像壓著一塊石頭。中午過後，家裡的門被急促地敲響。是一位熟識的友人，手裡捏著一份折得皺巴巴的報紙，臉色蒼白。",
     hotspots: [],
     choices: [{ text: "接下報紙", next: "n16r" }]
   },
   n16r: {
-    chapter: "第三章｜馬場町", scene: "newspaper", badge: ["11/30", "週四・午後", "寒"], mood: "dread", fx: "broadcast",
+    chapter: "第三章｜馬場町", scene: "newspaper", badge: ["11/30", "午後", "寒"], mood: "dread", fx: "broadcast",
     text: "視線往下移動，我有些無措的在密密麻麻的文字中間尋找著那個熟悉的名字。找到了，但後面接著兩個冰冷的字—「槍決」。昨天，就在昨天清晨，在馬場町。",
     hotspots: ["execNews"],
     choices: [{ text: "兩眼一黑昏了過去", next: "n17r", fx: "blackout" }]
   },
   n17r: {
-    chapter: "第三章｜遺物", scene: "keepsake", badge: ["數日後", "", "陰"], mood: "grief",
+    chapter: "第三章｜遺物", scene: "keepsake", badge: ["12/4", "午後", "陰"], mood: "grief",
     text: "父親帶著妹妹去了臺北，領回他的遺物：幾件換洗的衣物、幾本他看過的書，還有最後沒能寄出的隻字片語。他們說，找到阿貴時，他的腰間綁著聖經，厚厚的書頁裡，夾著我們的結婚照。",
-    hotspots: ["weddingPhoto"],
+    hotspots: ["weddingPhoto", "idcard", "document"],
     choices: [{ text: "整理遺物", next: "n18r" }]
   },
   n18r: {
-    chapter: "尾聲｜家書", scene: "archive", label: "臺南・家中", badge: ["那幾天", "夜", "陰"], mood: "grief",
+    chapter: "尾聲｜家書", scene: "archive", label: "臺南・家中", badge: ["12/6", "夜", "陰"], mood: "grief",
     text: "我反覆翻閱阿貴留下來的信，一個字一個字地細讀，想著他當初是抱著什麼心情寫下的。身在獄中，他心裡依然裝著我和光兒。他說，要以信仰作為明燈，走過漫長的人生。這些字跡，我要好好的留存起來。",
-    hotspots: ["letterBundle"],
+    hotspots: ["letterBundle", "notebook"],
     choices: [{ text: "整理信件", next: "n19r", fx: "page" }]
   },
   n19r: {
-    chapter: "尾聲｜裝訂成冊", scene: "archive", label: "臺南・家中", badge: ["那幾天", "夜", "陰"], mood: "grief",
+    chapter: "尾聲｜裝訂成冊", scene: "archive", label: "臺南・家中", badge: ["12/7", "夜", "陰"], mood: "grief",
     text: "我把這段日子以來，他從看守所寄出的每一封家書、寫給光兒的叮嚀、他留下的自述，一頁一頁、小心翼翼地攤平、整理、裝訂成冊。紙張有些已經泛黃，邊緣還蓋著看守所檢查的印記，但上面的每一個字，都還帶著他的溫度。就像他從來不曾離開。",
-    hotspots: ["letterBundle"],
+    hotspots: ["letterBundle", "notebook"],
     choices: [{ text: "帶著冊子走到客廳", next: "n20r" }]
   },
   n20r: {
-    chapter: "尾聲｜靈堂", scene: "altar", badge: ["那一天", "", "陰"], mood: "grief", ending: "red",
+    chapter: "尾聲｜靈堂", scene: "altar", badge: ["12/9", "清晨", "陰"], mood: "grief", ending: "red",
     text: "父親在客廳為阿貴布置了一座靈堂，披著乾淨的白布，擺滿鮮花與水果，燭台上點燃了蠟燭。搖籃裡的光兒還不知道發生什麼事，翻了個身，咿咿呀呀地出聲。我將手裡的冊子放置在靈堂的桌上，最上面，輕輕蓋上我給他的最後一封信：",
     hotspots: ["altar"],
     choices: [{ text: "致阿貴", next: "end", write: "final" }]
@@ -380,64 +442,65 @@ const NODES = {
 
   /* ---------- 藍色劇情 ---------- */
   n10b: {
-    chapter: "第二章｜妹妹的回信", scene: "desk", label: "臺南・家中", badge: ["數日後", "傍晚", "陰"], mood: "uneasy", route: "blue",
-    text: "我趕緊寫信給住在臺北的妹妹，請她幫忙打聽。過了幾天，就收到她的回信。她說她到看守所打聽了好幾次，卻都說沒有這個人，去詢問不久前從鳳山看守所轉移過來的警員們，他們獨獨對阿貴的名字沒印象。",
+    chapter: "第二章｜妹妹的回信", scene: "desk", label: "臺南・家中", badge: ["6/20", "傍晚", "陰"], mood: "uneasy", route: "blue",
+    text: "那陣子，我和吳先生、謝先生到處托人打聽，問得越多，大家看我的眼神就越閃躲。我也趕緊寫信給住在臺北的妹妹，請她幫忙打聽。過了幾天，就收到她的回信。她說她到看守所打聽了好幾次，卻都說沒有這個人，去詢問不久前從鳳山看守所轉移過來的警員們，他們獨獨對阿貴的名字沒印象。",
     hotspots: [],
     choices: [
-      { text: "燃起希望，可能阿貴已經被證明清白了", next: "n11b", set: { x10: true } },
-      { text: "或許阿貴被單獨關在特別的地方吧", next: "n11b", set: { x10: false } }
+      { text: "燃起希望，可能阿貴已經被證明清白了", next: "n11b", set: { x10: true }, route: true },
+      { text: "或許阿貴被單獨關在特別的地方吧", next: "n11b", set: { x10: false }, route: true }
     ]
   },
   n11b: {
-    chapter: "第二章｜九月十六日", scene: "letter", badge: ["9/16", "週六・下午", "晴"], mood: "hope",
+    chapter: "第二章｜九月十六日", scene: "letter", badge: ["9/16", "下午", "晴"], mood: "hope",
     text: "九月十六日下午，終於收到阿貴的第一封信，但是信封上卻沒有寫是從哪裡寄來的。雖然還不知道阿貴身處何方，但知道他還活著，全家懸著的心就稍稍放下。我也有好多話想告訴他，但是應該把信寄到哪裡？",
-    hotspots: ["writtenLetter"],
+    hotspots: [],
     choices: [
-      { text: "自己收起來", next: "n12b", set: { x11: true } },
-      { text: "依然嘗試寄到臺北看守所", next: "n12b", set: { x11: false }, fx: "envelope" }
+      { text: "寫好以後，自己收起來", next: "n12b", set: { x11: true }, route: true, write: "0919" },
+      { text: "寫好以後，依然嘗試寄到臺北看守所", next: "n12b", set: { x11: false }, route: true, write: "0919" }
     ]
   },
   n12b: {
-    chapter: "第二章｜光兒", scene: "nursery", badge: ["九月下旬", "夜", "晴"], mood: "hope",
+    chapter: "第二章｜光兒", scene: "nursery", badge: ["9/28", "夜", "晴"], mood: "hope",
     text: "日子一天天的過去。我們的光兒出生了。他特別愛哭，也特別惹人疼。我常常看得出了神，可憐的孩子，到現在都還沒見過父親。",
-    hotspots: ["cradle"],
+    letterIn: (s) => (s.flags.x11 ? null : "0919r"),
+    hotspots: (s) => (s.flags.x11 ? ["cradle", "household", "writtenLetter"] : ["cradle", "household"]),
     choices: [{ text: "哄著光兒入睡", next: "n13b", fx: "lullaby" }]
   },
   n13b: {
-    chapter: "第二章｜相片", scene: "photograph", badge: ["十月", "午後", "晴"], mood: "hope",
+    chapter: "第二章｜相片", scene: "photograph", badge: ["10/20", "午後", "晴"], mood: "hope",
     text: "光兒又長大了些，咿咿呀呀的，像是有好多話要說，但他爸爸還聽不見這些聲音。母親提議要幫光兒拍張照片，寄去給阿貴，讓他看看孩子的模樣。雖然不知道他能不能收到，但看著母親懇切的眼神，我沒辦法拒絕。",
     hotspots: ["photo"],
-    choices: [{ text: "幫光兒拍一張照片", next: "n14b", fx: "flash" }]
+    choices: [{ text: "幫光兒拍一張照片，夾進信裡", next: "n14b", fx: "flash", write: "photoNote" }]
   },
   n14b: {
-    chapter: "第二章｜聖誕節快到了", scene: "winter", badge: ["十一月", "夜", "寒"], mood: "hope",
+    chapter: "第二章｜聖誕節快到了", scene: "winter", badge: ["11/15", "夜", "寒"], mood: "snow",
     text: "聖誕節快到了，這個神聖而溫馨的節日，真希望能全家團聚。不知道阿貴現在身在何處，身上的衣服夠不夠溫暖。最近我經常能夢到他突然回到家裡，跟我說只是政府抓錯人而已，他馬上就被釋放了。",
     hotspots: [],
     choices: [{ text: "期待著阿貴回家的日子", next: "n15b" }]
   },
   n15b: {
-    chapter: "第三章｜敲門聲", scene: "frontdoorStranger", badge: ["11/30", "週四・午後", "寒"], mood: "dread", fx: "knock",
+    chapter: "第三章｜敲門聲", scene: "frontdoorStranger", badge: ["11/30", "午後", "寒"], mood: "dread", fx: "knock",
     text: "今早的天氣冷得讓人發抖，這幾天心裡總像壓著一塊石頭。中午過後，家裡的門被急促地敲響。打開門後，是一個帽子壓很低的男子，身上裹著的大衣把他的嘴巴也遮住，看不出他的樣貌。他沒有說話，只是遞出一份皺巴巴的報紙。",
     hotspots: [],
     choices: [{ text: "接下報紙", next: "n16b" }]
   },
   n16b: {
-    chapter: "第三章｜報紙", scene: "newspaper", badge: ["11/30", "週四・午後", "寒"], mood: "dread", fx: "broadcast",
+    chapter: "第三章｜報紙", scene: "newspaper", badge: ["11/30", "午後", "寒"], mood: "dread", fx: "broadcast",
     text: "視線往下移動，我有些無措的在密密麻麻的文字中間尋找陌生男子想告訴我的事情。終於，我找到了標題上那兩個冷冰冰的大字—「槍決」。這時候，陌生男子將一張小字條拿到我面前。",
     hotspots: ["execNews"],
     choices: [
-      { text: "接過字條來看", next: "n17x", set: { x16: true } },
-      { text: "繼續在報紙上那一欄尋找阿貴的名字", next: "n17y", set: { x16: false } }
+      { text: "接過字條來看", next: "n17x", set: { x16: true }, route: true },
+      { text: "繼續在報紙上那一欄尋找阿貴的名字", next: "n17y", set: { x16: false }, route: true }
     ]
   },
   n17x: {
-    chapter: "第三章｜字條", scene: "newspaper", badge: ["11/30", "週四・午後", "寒"], mood: "dread",
+    chapter: "第三章｜字條", scene: "newspaper", badge: ["11/30", "午後", "寒"], mood: "dread",
     text: "字條上只寫著「我馬上就回家了」，我認得很清楚，這一定是阿貴的字跡。我再次拿起報紙，反覆看了三遍，始終沒有找到阿貴的名字。他肯定沒有被判刑！我馬上拿著報紙回到房內找父親他們。",
     hotspots: ["note", "execNews"],
     choices: [{ text: "告訴他們我已確認過報紙上沒有阿貴的名字", next: "n18b" }]
   },
   n17y: {
-    chapter: "第三章｜報紙", scene: "newspaper", badge: ["11/30", "週四・午後", "寒"], mood: "dread",
+    chapter: "第三章｜報紙", scene: "newspaper", badge: ["11/30", "午後", "寒"], mood: "dread",
     text: "我反覆看了三遍，始終沒有找到阿貴的名字。難道他是想告訴我阿貴沒有被判刑嗎？我抱著疑問抬頭，卻發現陌生男子早就已經離開了。我只好拿著報紙回到房內找父親他們。",
     hotspots: ["execNews"],
     choices: [{ text: "告訴他們我已確認過報紙上沒有阿貴的名字", next: "n18b" }]
@@ -449,25 +512,26 @@ const NODES = {
     choices: [{ text: "又過了幾天", next: (s) => (s.flags.x10 && s.flags.x11 && s.flags.x16 ? "n19o" : "n19g"), fx: "sleep" }]
   },
   n19o: {
-    chapter: "尾聲｜那疊信紙", scene: "keepsake", label: "臺南・家中", badge: ["數日後", "", "陰"], mood: "grief", route: "orange",
+    chapter: "尾聲｜那疊信紙", scene: "keepsake", label: "臺南・家中", badge: ["12/4", "午後", "陰"], mood: "grief", route: "orange",
     text: "幾天之後，父親回來了。他帶著一包日用品和一疊紙張回來，他告訴我阿貴前幾天已經被槍斃了。我不相信，但他說這是阿貴遺留的信件，要給我看。我拿起那疊信件，有家書、寫給光兒的叮嚀，還有他留下的自述。我一頁一頁的翻看，那熟悉的字跡不可能是假的，只能一邊流著淚一邊慢慢接受這殘酷的現實。",
-    hotspots: ["letterBundle"],
+    letterIn: ["0920", "1014", "1112"], letterFrom: "父親帶回的遺物",
+    hotspots: ["letterBundle", "notebook", "document"],
     choices: [{ text: "走到客廳", next: "n20o" }]
   },
   n19g: {
-    chapter: "尾聲｜那疊信紙", scene: "keepsake", label: "臺南・家中", badge: ["數日後", "", "陰"], mood: "dread", route: "green",
+    chapter: "尾聲｜那疊信紙", scene: "keepsake", label: "臺南・家中", badge: ["12/4", "午後", "陰"], mood: "denial", route: "green",
     text: "幾天之後，父親回來了。他帶著一包日用品和一疊紙張回來，他告訴我阿貴前幾天已經被槍斃了。我不相信，立刻就要搶過那疊信紙拿去燒掉，父親和弟弟抓住我的雙手讓我動彈不得。我不理解，為什麼他們都說阿貴死了？明明前幾天他的字條寫說他馬上要回來了，為什麼他們都說根本沒有這個字條？",
-    hotspots: [],
+    hotspots: ["document"],
     choices: [{ text: "走到客廳", next: "n20g" }]
   },
   n20o: {
-    chapter: "尾聲｜靈堂", scene: "altar", badge: ["那一天", "", "陰"], mood: "grief", ending: "orange",
+    chapter: "尾聲｜靈堂", scene: "altar", badge: ["12/9", "清晨", "陰"], mood: "grief", ending: "orange",
     text: "父親在客廳為阿貴布置了一座靈堂，披著乾淨的白布，擺滿鮮花與水果，燭台上點燃了蠟燭。搖籃裡的光兒還不知道發生什麼事，翻了個身，咿咿呀呀地出聲。想說的話已經來不及告訴他了，只好寫成最後一封信，輕輕地放在飄著香味的鮮花旁。",
     hotspots: ["altar"],
     choices: [{ text: "致阿貴", next: "end", write: "final" }]
   },
   n20g: {
-    chapter: "尾聲｜他沒死", scene: "altar", badge: ["那一天", "", "陰"], mood: "dread", ending: "green", fx: "shake",
+    chapter: "尾聲｜他沒死", scene: "altar", badge: ["12/9", "清晨", "陰"], mood: "denial", ending: "green", fx: "shake",
     text: "父親在客廳為阿貴布置了一座靈堂，披著乾淨的白布，擺滿鮮花與水果，燭台上點燃了蠟燭。我憤怒的扯下放在正中間的照片，他沒死！搖籃裡的光兒被嚇得大聲哭喊，我聽著更加煩悶，就想朝那擺滿鮮花的桌子踢過去，但卻被我的家人們壓制在地上。最後，我被關到房間裡，翻看著一封封寫給阿貴，卻沒有寄出的信，還有夾在中間的光兒照片。我只想等他回來。",
     hotspots: ["altar"],
     choices: [{ text: "（等他回來）", next: "end" }]
@@ -475,3 +539,6 @@ const NODES = {
 };
 
 const QUOTE = { text: "「我們不是匪諜，不是叛亂犯，只是活在錯誤時代的人。」", by: "——政治受難者　崔小萍" };
+
+// 藍線：寄到臺北看守所，被退回的那封信
+LETTERS["0919r"] = { ...LETTERS["0919"], title: "被退回的信（九月十九日）", dir: "in", postmark: "臺北看守所\n查無此人・退回" };

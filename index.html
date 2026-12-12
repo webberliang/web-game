@@ -4,21 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0e0d0c">
-  <meta name="description" content="以家書、日記與等待為核心的臺灣歷史互動故事。">
+  <meta name="description" content="一款以家書、日記與等待為核心的臺灣歷史互動故事。">
   <title>雨落臺南｜家書裡的名字</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M5 9h22v15H5z' fill='%23e9e3d4'/%3E%3Cpath d='M5 9l11 9 11-9' fill='none' stroke='%23a8332a' stroke-width='2.5'/%3E%3C/svg%3E">
+  <meta name="claude:search" content="一款仿復古懸疑風格的臺灣歷史互動文字冒險遊戲，以妻子的日記與獄中家書為主軸。玩家點選場景物件、寫信與拆信、選擇劇情分支，走向三種結局，最後以黑幕引文與片尾名單收尾。灰階插畫場景、紅色點綴，類似《返校》與《女神異聞錄》介面的視覺小說。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111%27/%3E%3Cpath d=%27M5 9h22v15H5z%27 fill=%27%23e9e3d4%27/%3E%3Cpath d=%27M5 9l11 9 11-9%27 fill=%27none%27 stroke=%27%23a8332a%27 stroke-width=%272.5%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;600;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261212-1">
+  <link rel="stylesheet" href="styles.css?v=20261212-10">
 </head>
 <body data-mood="calm">
+  <!-- 標題畫面 -->
   <section class="title-screen" id="titleScreen" aria-labelledby="gameTitle">
     <div class="title-rain" aria-hidden="true"></div>
     <div class="title-inner">
       <p class="title-year">一九五〇　臺南</p>
       <h1 id="gameTitle"><span>家書</span><span>裡的</span><span>名字</span></h1>
-      <p class="title-sub">淑姿的日記</p>
+      <p class="title-sub">淑子的日記</p>
       <button class="title-start" id="startButton" type="button">翻開日記</button>
       <p class="title-note">建議開啟聲音、戴上耳機</p>
     </div>
@@ -33,44 +35,49 @@
       <div class="rain" id="rain" aria-hidden="true"></div>
       <div class="scene-shade" aria-hidden="true"></div>
       <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
       <div class="date-badge" id="dateBadge" aria-live="polite">
         <span class="badge-year">1950</span>
         <span class="badge-date" id="badgeDate">某日</span>
         <span class="badge-time" id="badgeTime">午後</span>
         <span class="badge-weather" id="badgeWeather">雨</span>
       </div>
+
       <div class="scene-tools">
         <button class="tool" id="reviewButton" type="button" aria-label="回顧">回顧</button>
         <button class="tool" id="letterboxButton" type="button" aria-label="信匣">信匣 <span id="letterCount">0</span></button>
         <button class="tool" id="soundButton" type="button" aria-pressed="true" aria-label="聲音">聲音・開</button>
       </div>
+
       <div class="scene-caption" aria-live="polite">
         <span class="chapter" id="chapter"></span>
         <span class="location" id="location"></span>
       </div>
       <p class="tap-hint" id="tapHint">點選畫面中的物件查看</p>
+
       <button class="mail-notice" id="mailNotice" type="button" hidden>
         <span class="mail-icon" aria-hidden="true">✉</span>
-        <span><b>收到一封信</b><small id="mailFrom"></small></span>
+        <span><b id="mailTitle">收到一封信</b><small id="mailFrom"></small></span>
       </button>
     </section>
 
     <section class="story-panel" id="storyPanel" aria-label="故事與選項">
       <div class="page-turn" id="pageTurn" aria-hidden="true"></div>
       <div class="story-scroll" id="storyScroll" aria-live="polite">
-        <p class="narration-label">淑姿的日記</p>
+        <p class="narration-label">淑子的日記</p>
         <p class="narrative" id="narrative"></p>
         <p class="gate-hint" id="gateHint" hidden>先拆開剛送到的信，再繼續。</p>
         <div class="choices" id="choices" aria-label="故事選項"></div>
       </div>
       <footer class="story-footer">
         <button class="page-nav" id="prevPage" type="button">‹ 上一頁</button>
-        <span class="page-no" id="pageNo">第 1 頁</span>
+        <span class="page-no" id="pageNo">1</span>
         <button class="page-nav" id="nextPage" type="button">下一頁 ›</button>
       </footer>
     </section>
   </main>
 
+  <!-- 物件：翻開的書 -->
   <dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle">
     <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
     <div class="book" id="book">
@@ -83,12 +90,14 @@
       </div>
       <div class="flip-leaf" id="flipLeaf" aria-hidden="true"></div>
     </div>
+    <div class="zoom-box" id="zoomBox" hidden></div>
     <div class="book-controls">
       <button class="page-button" id="bookPrev" type="button" aria-label="上一頁">‹</button>
       <button class="page-button" id="bookNext" type="button" aria-label="下一頁">›</button>
     </div>
   </dialog>
 
+  <!-- 信件：寫信／讀信 -->
   <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterHead">
     <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
     <div class="envelope" id="envelope">
@@ -110,6 +119,7 @@
     </div>
   </dialog>
 
+  <!-- 鋼琴 -->
   <dialog class="piano-dialog" id="pianoDialog" aria-labelledby="pianoTitle">
     <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
     <h2 id="pianoTitle">婚禮上的鋼琴</h2>
@@ -118,17 +128,20 @@
     <p class="piano-hint">跟著發亮的琴鍵彈完這首曲子。也可以用鍵盤 A S D F G H J K。</p>
   </dialog>
 
+  <!-- 回顧 -->
   <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
     <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
     <h2 id="reviewTitle">回顧</h2>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-tab="story" aria-selected="true">劇情</button>
       <button type="button" role="tab" data-tab="choices" aria-selected="false">選項紀錄</button>
+      <button type="button" role="tab" data-tab="items" aria-selected="false">物件</button>
       <button type="button" role="tab" data-tab="letters" aria-selected="false">信匣</button>
     </div>
     <div class="review-body" id="reviewBody"></div>
   </dialog>
 
+  <!-- 結尾：黑幕＋片尾名單 -->
   <section class="ending" id="ending" hidden>
     <div class="ending-quote" id="endingQuote">
       <p id="quoteText"></p>
@@ -144,9 +157,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="audio.js?v=20261212-1"></script>
-  <script src="art.js?v=20261212-1"></script>
-  <script src="story.js?v=20261212-1"></script>
-  <script src="script.js?v=20261212-1"></script>
+  <script src="audio.js?v=20261212-10"></script>
+  <script src="art.js?v=20261212-10"></script>
+  <script src="story.js?v=20261212-10"></script>
+  <script src="script.js?v=20261212-10"></script>
 </body>
 </html>
