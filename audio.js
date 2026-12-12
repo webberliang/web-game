@@ -292,6 +292,13 @@ const Sound = (() => {
     });
   }
 
+  // 彈鋼琴時把背景音樂與雨聲壓低，讓琴聲成為主角
+  function duck(on) {
+    if (!ctx) return;
+    music.gain.setTargetAtTime(on ? 0.06 : 0.55, now(), on ? 0.25 : 0.8);
+    amb.gain.setTargetAtTime(on ? 0.12 : 0.5, now(), on ? 0.25 : 0.8);
+  }
+
   function setEnabled(on) {
     enabled = on;
     if (master) master.gain.setTargetAtTime(on ? 0.9 : 0, now(), 0.1);
@@ -299,7 +306,7 @@ const Sound = (() => {
   }
 
   return {
-    resume, setMood, setRain, piano, broadcast, stopBroadcast, setEnabled,
+    resume, setMood, setRain, piano, broadcast, stopBroadcast, setEnabled, duck,
     get enabled() { return enabled; },
     play(name) { if (ctx && enabled && fx[name]) fx[name](); }
   };

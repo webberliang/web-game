@@ -120,13 +120,15 @@ function render({ sceneChanged = true } = {}) {
     el.mailFrom.textContent = node.letterFrom || (LETTERS[pending[0]].postmark || "").replace("\n", " ");
     el.mail.classList.remove("in"); void el.mail.offsetWidth; el.mail.classList.add("in");
   }
-  el.gate.hidden = !waiting;
+  const gated = node.gate && !S.flags[node.gate.flag];
+  el.gate.hidden = !(waiting || gated);
+  el.gate.textContent = gated ? node.gate.hint : "先拆開剛送到的信，再繼續。";
 
   // 選項
   el.choices.replaceChildren();
   node.choices.forEach((c, i) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "choice"; b.disabled = waiting;
+    b.type = "button"; b.className = "choice"; b.disabled = waiting || gated;
     b.innerHTML = `<span class="choice-number">${i + 1}</span><span class="choice-text"></span><span class="choice-arrow" aria-hidden="true">›</span>`;
     b.querySelector(".choice-text").textContent = c.text;
     if (c.route) b.insertAdjacentHTML("beforeend", `<span class="choice-route" title="這個選擇會影響故事走向">◆ 影響走向</span>`);
@@ -134,6 +136,14 @@ function render({ sceneChanged = true } = {}) {
     el.choices.append(b);
   });
 
+  if (gated) {
+    const a = document.createElement("button");
+    a.type = "button"; a.className = "choice choice-action";
+    a.innerHTML = `<span class="choice-number">♬</span><span class="choice-text"></span><span class="choice-arrow" aria-hidden="true">›</span>`;
+    a.querySelector(".choice-text").textContent = node.gate.text;
+    a.addEventListener("click", () => showItem(node.gate.item));
+    el.choices.prepend(a);
+  }
   el.prev.disabled = !past.length;
   el.next.disabled = !future.length;
   el.pageNo.textContent = `第 ${past.length + 1} 頁`;
@@ -436,6 +446,16 @@ const KEYS = [
 const MELODY = ["E", "E", "F", "G", "G", "F", "E", "D", "C", "C", "D", "E", "E", "D", "D"];
 const JIANPU = { C: "1", D: "2", E: "3", F: "4", G: "5", A: "6", B: "7" };
 let mPos = 0;
+let autoTimer = null;
+function autoPlay() {
+  clearInterval(autoTimer);
+  autoTimer = setInterval(() => {
+    if (!pianoDialog.open || mPos >= MELODY.length) { clearInterval(autoTimer); return; }
+    pressKey(KEYS.find((k) => k.n === MELODY[mPos]));
+  }, 420);
+}
+$("#pianoAuto").addEventListener("click", autoPlay);
+pianoDialog.addEventListener("close", () => { clearInterval(autoTimer); Sound.duck(false); });
 function openPiano() {
   mPos = 0;
   const wrap = $("#keys");
@@ -454,6 +474,7 @@ function openPiano() {
     wrap.append(b);
   });
   drawScore();
+  Sound.duck(true);
   pianoDialog.showModal();
 }
 function drawScore() {
@@ -469,8 +490,8 @@ function pressKey(key) {
     mPos += 1; drawScore();
     if (mPos === MELODY.length) {
       setTimeout(() => { Sound.play("applause"); toast("掌聲響起。曲子彈完了。"); }, 500);
-      setTimeout(() => pianoDialog.close(), 1800);
       S.flags.piano = true;
+      setTimeout(() => { pianoDialog.close(); render({ sceneChanged: false }); }, 1800);
     }
   }
 }

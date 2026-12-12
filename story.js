@@ -303,6 +303,7 @@ const NODES = {
     chapter: "序章｜雨", scene: "bank", badge: ["6/5", "午後", "雨"], mood: "calm", rain: 1,
     text: "臺南的雨下了一整天。銀行大廳裡，同事林先生辦婚禮，請我彈琴。我頭痛得厲害，還是把曲子彈完。掌聲停下來時，我忽然想起阿貴的信已經好久沒到了。",
     hotspots: ["piano"],
+    gate: { flag: "piano", item: "piano", text: "坐到鋼琴前，把婚禮的曲子彈完", hint: "先把婚禮上的曲子彈完。" },
     choices: [{ text: "回家寫信", next: "n2" }]
   },
   n2: {
