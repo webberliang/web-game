@@ -288,6 +288,7 @@ function openBook(item) {
   $("#bookTitle").textContent = item.title;
   const slot = $("#photoSlot");
   slot.innerHTML = ""; slot.className = "photo-slot";
+  document.querySelector(".photo-hint")?.remove();
   drawBookPage();
   const b = $("#book"); b.classList.remove("opening"); void b.offsetWidth; b.classList.add("opening");
   bookDialog.showModal();
@@ -298,6 +299,7 @@ function openBook(item) {
     : item.photo ? [PHOTOS[item.photo]] : [];
   if (photos.length) {
     slot.innerHTML = photos.map((inner, i) => `<button type="button" class="photo" style="--i:${i}" aria-label="放大照片">${inner}</button>`).join("");
+    slot.insertAdjacentHTML("afterend", `<span class="photo-hint">點照片可以放大</span>`);
     setTimeout(() => { slot.classList.add("out"); Sound.play("envelope"); }, 750);
   }
 }

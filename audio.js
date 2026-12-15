@@ -15,6 +15,7 @@ const AUDIO_FILES = {
     dread: "audio/dread.mp3",     // 敲門、報紙（Red moon）
     denial: "audio/denial.mp3",   // 綠線：不肯相信（scary music box, untuned）
     grief: "audio/grief.mp3",     // 遺物、家書、靈堂（残滓念）
+    farewell: "audio/ending.mp3", // 紅、橘結局的靈堂：溫暖地收尾（微かな光，會一路延續到片尾）
     ending: "audio/ending.mp3"    // 黑幕與片尾名單（微かな光）
   },
   broadcast: null   // 例："audio/anthem.mp3"
@@ -42,6 +43,7 @@ const Sound = (() => {
     dread:  { root: 110.0,  scale: [0, 1, 6, 7, 11, 12],    gap: [4.0, 7.0], cut: 420,  drone: [0, 1, 6] },
     grief:  { root: 130.81, scale: [0, 3, 5, 7, 8, 12, 15], gap: [3.0, 5.0], cut: 760,  drone: [0, 7] },
     ending: { root: 164.81, scale: [0, 3, 7, 10, 12, 15, 19], gap: [1.8, 3.0], cut: 1200, drone: [0, 7] },
+    farewell: { root: 164.81, scale: [0, 4, 7, 9, 12, 14, 16], gap: [2.2, 3.6], cut: 1100, drone: [0, 7] },
     snow:   { root: 174.61, scale: [0, 2, 4, 7, 9, 12, 14], gap: [2.0, 3.6], cut: 1100, drone: [0, 7] },
     denial: { root: 110.0,  scale: [0, 1, 6, 7, 11, 12],    gap: [4.0, 7.0], cut: 420,  drone: [0, 1, 6] }
   };
@@ -191,12 +193,12 @@ const Sound = (() => {
   function playTrack(name) {
     const src = AUDIO_FILES.moods[name];
     if (!src) return false;
-    if (track && track.mood === name) return true;
+    if (track && (track.mood === name || track.src === src)) { track.mood = name; return true; }
     const el = new Audio(src);
     el.loop = true; el.preload = "auto";
     const gain = ctx.createGain(); gain.gain.value = 0;
     ctx.createMediaElementSource(el).connect(gain); gain.connect(music);
-    const t = { el, gain, mood: name };
+    const t = { el, gain, mood: name, src };
     el.play().then(() => gain.gain.setTargetAtTime(1.5, now(), 0.8)).catch(() => {
       if (track === t) { track = null; startSynth(name); }
     });

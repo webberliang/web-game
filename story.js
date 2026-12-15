@@ -435,7 +435,7 @@ const NODES = {
     choices: [{ text: "帶著冊子走到客廳", next: "n20r" }]
   },
   n20r: {
-    chapter: "尾聲｜靈堂", scene: "altar", badge: ["12/9", "清晨", "陰"], mood: "grief", ending: "red",
+    chapter: "尾聲｜靈堂", scene: "altar", badge: ["12/9", "清晨", "陰"], mood: "farewell", ending: "red",
     text: "父親在客廳為阿貴布置了一座靈堂，披著乾淨的白布，擺滿鮮花與水果，燭台上點燃了蠟燭。搖籃裡的光兒還不知道發生什麼事，翻了個身，咿咿呀呀地出聲。我將手裡的冊子放置在靈堂的桌上，最上面，輕輕蓋上我給他的最後一封信：",
     hotspots: ["altar"],
     choices: [{ text: "致阿貴", next: "end", write: "final" }]
@@ -526,7 +526,7 @@ const NODES = {
     choices: [{ text: "走到客廳", next: "n20g" }]
   },
   n20o: {
-    chapter: "尾聲｜靈堂", scene: "altar", badge: ["12/9", "清晨", "陰"], mood: "grief", ending: "orange",
+    chapter: "尾聲｜靈堂", scene: "altar", badge: ["12/9", "清晨", "陰"], mood: "farewell", ending: "orange",
     text: "父親在客廳為阿貴布置了一座靈堂，披著乾淨的白布，擺滿鮮花與水果，燭台上點燃了蠟燭。搖籃裡的光兒還不知道發生什麼事，翻了個身，咿咿呀呀地出聲。想說的話已經來不及告訴他了，只好寫成最後一封信，輕輕地放在飄著香味的鮮花旁。",
     hotspots: ["altar"],
     choices: [{ text: "致阿貴", next: "end", write: "final" }]
